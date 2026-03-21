@@ -86,11 +86,10 @@
     /* ─── Vignette over WebGL ─── */
     .vignette {
       position: fixed; inset: 0; z-index: 1; pointer-events: none;
-      background: radial-gradient(ellipse 80% 70% at 50% 40%, transparent 30%, var(--bg) 100%);
+      background: radial-gradient(ellipse 90% 80% at 50% 50%, transparent 40%, rgba(3,3,6,0.4) 100%);
     }
     .top-fade {
-      position: fixed; top: 0; left: 0; right: 0; height: 150px; z-index: 1; pointer-events: none;
-      background: linear-gradient(180deg, var(--bg), transparent);
+      display: none;
     }
 
     /* ─── Loader ─── */
@@ -302,8 +301,6 @@
     }
     .section-bg {
       position: relative;
-      background: rgba(3,3,6,0.85);
-      backdrop-filter: blur(40px);
     }
 
     .section-inner { max-width: 1200px; margin: 0 auto; }
@@ -336,13 +333,14 @@
     .what-grid {
       display: grid; grid-template-columns: repeat(3, 1fr);
       gap: 1px; margin-top: 5rem;
-      background: var(--border);
-      border: 1px solid var(--border);
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(255,255,255,0.08);
       border-radius: 24px; overflow: hidden;
     }
     .what-card {
       padding: 3rem;
-      background: var(--bg-elevated);
+      background: rgba(8,8,16,0.65);
+      backdrop-filter: blur(20px);
       position: relative; overflow: hidden;
       opacity: 0; transform: translateY(30px);
       transition: all 0.7s cubic-bezier(0.16, 1, 0.3, 1);
@@ -353,7 +351,7 @@
       opacity: 0; transition: opacity 0.5s;
     }
     .what-card:hover::before { opacity: 1; }
-    .what-card:hover { background: rgba(124,108,240,0.03); }
+    .what-card:hover { background: rgba(124,108,240,0.06); }
 
     .in-view .what-card { opacity: 1; transform: translateY(0); }
     .in-view .what-card:nth-child(1) { transition-delay: 0.05s; }
@@ -386,8 +384,9 @@
     }
     .how-step {
       padding: 3rem 2.5rem;
-      background: var(--bg-elevated);
-      border: 1px solid var(--border);
+      background: rgba(8,8,16,0.6);
+      backdrop-filter: blur(20px);
+      border: 1px solid rgba(255,255,255,0.08);
       border-radius: 24px;
       position: relative; overflow: hidden;
       opacity: 0; transform: translateY(30px);
@@ -423,13 +422,14 @@
     .metrics {
       display: grid; grid-template-columns: repeat(4, 1fr);
       gap: 1px; margin-top: 5rem;
-      background: var(--border);
-      border: 1px solid var(--border);
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(255,255,255,0.08);
       border-radius: 24px; overflow: hidden;
     }
     .metric {
       text-align: center; padding: 4rem 2rem;
-      background: var(--bg-elevated);
+      background: rgba(8,8,16,0.6);
+      backdrop-filter: blur(20px);
       opacity: 0; transform: translateY(25px);
       transition: all 0.7s cubic-bezier(0.16, 1, 0.3, 1);
     }
@@ -527,7 +527,8 @@
       padding: 3rem 3rem;
       border-top: 1px solid var(--border);
       display: flex; justify-content: space-between; align-items: center;
-      background: rgba(3,3,6,0.8);
+      background: rgba(3,3,6,0.5);
+      backdrop-filter: blur(20px);
     }
     footer p, footer a {
       color: var(--text-muted); font-size: 0.875rem;
