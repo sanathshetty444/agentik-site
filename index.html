@@ -1,0 +1,838 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Agentik — Make Any Product Truly Agentic</title>
+  <meta name="description" content="Plug-and-play AI agents for B2B SaaS. No AI engineers needed. On-premise. Adaptive. Coming soon.">
+  <meta name="theme-color" content="#0a0a0f">
+  <meta property="og:title" content="Agentik — Make Any Product Truly Agentic">
+  <meta property="og:description" content="The infrastructure layer for agentic AI. Your product, now autonomous.">
+  <meta property="og:url" content="https://agentik.co.in">
+  <meta property="og:type" content="website">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+    :root {
+      --bg: #06060b;
+      --bg-card: rgba(255,255,255,0.03);
+      --border: rgba(255,255,255,0.06);
+      --text: #e8e8ed;
+      --text-dim: #6b6b80;
+      --text-muted: #3a3a4a;
+      --accent: #6c5ce7;
+      --accent-glow: rgba(108,92,231,0.3);
+      --cyan: #00d2ff;
+      --cyan-glow: rgba(0,210,255,0.15);
+      --gradient: linear-gradient(135deg, #6c5ce7, #00d2ff);
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Inter', -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* ─── Canvas ─── */
+    #particles {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    /* ─── Grid overlay ─── */
+    .grid-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      background-image:
+        linear-gradient(rgba(255,255,255,0.015) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,0.015) 1px, transparent 1px);
+      background-size: 80px 80px;
+      mask-image: radial-gradient(ellipse 60% 50% at 50% 30%, black, transparent);
+    }
+
+    /* ─── Nav ─── */
+    nav {
+      position: fixed;
+      top: 0;
+      width: 100%;
+      z-index: 100;
+      padding: 1.25rem 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      backdrop-filter: blur(20px) saturate(1.5);
+      background: rgba(6,6,11,0.7);
+      border-bottom: 1px solid var(--border);
+      transition: all 0.3s;
+    }
+
+    .logo {
+      font-size: 1.25rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      background: var(--gradient);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .nav-links { display: flex; gap: 2rem; align-items: center; }
+    .nav-links a {
+      color: var(--text-dim);
+      text-decoration: none;
+      font-size: 0.875rem;
+      font-weight: 500;
+      transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--text); }
+
+    .btn-nav {
+      padding: 0.5rem 1.25rem;
+      background: rgba(108,92,231,0.12);
+      border: 1px solid rgba(108,92,231,0.25);
+      border-radius: 8px;
+      color: #a78bfa;
+      font-size: 0.8125rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s;
+      text-decoration: none;
+    }
+    .btn-nav:hover {
+      background: rgba(108,92,231,0.2);
+      border-color: rgba(108,92,231,0.4);
+      box-shadow: 0 0 20px var(--accent-glow);
+    }
+
+    /* ─── Hero ─── */
+    .hero {
+      position: relative;
+      z-index: 1;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 8rem 2rem 6rem;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.4rem 1rem;
+      background: rgba(108,92,231,0.08);
+      border: 1px solid rgba(108,92,231,0.2);
+      border-radius: 100px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: #a78bfa;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      margin-bottom: 2rem;
+      animation: fadeUp 0.8s ease-out;
+    }
+
+    .badge-dot {
+      width: 6px; height: 6px;
+      background: #6c5ce7;
+      border-radius: 50%;
+      animation: pulse-dot 2s infinite;
+    }
+
+    @keyframes pulse-dot {
+      0%, 100% { opacity: 1; box-shadow: 0 0 0 0 rgba(108,92,231,0.5); }
+      50% { opacity: 0.8; box-shadow: 0 0 0 6px rgba(108,92,231,0); }
+    }
+
+    .hero h1 {
+      font-size: clamp(3rem, 8vw, 6.5rem);
+      font-weight: 800;
+      letter-spacing: -0.04em;
+      line-height: 1.05;
+      max-width: 900px;
+      margin-bottom: 1.5rem;
+      animation: fadeUp 0.8s ease-out 0.1s both;
+    }
+
+    .hero h1 .gradient-text {
+      background: var(--gradient);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .hero-sub {
+      font-size: clamp(1.1rem, 2.5vw, 1.35rem);
+      color: var(--text-dim);
+      max-width: 560px;
+      line-height: 1.7;
+      font-weight: 400;
+      margin-bottom: 3rem;
+      animation: fadeUp 0.8s ease-out 0.2s both;
+    }
+
+    .hero-cta {
+      display: flex;
+      gap: 1rem;
+      animation: fadeUp 0.8s ease-out 0.3s both;
+    }
+
+    .btn-primary {
+      padding: 0.875rem 2.25rem;
+      background: var(--gradient);
+      border: none;
+      border-radius: 12px;
+      color: white;
+      font-size: 0.9375rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s;
+      text-decoration: none;
+      position: relative;
+      overflow: hidden;
+    }
+    .btn-primary::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, rgba(255,255,255,0.15), transparent);
+      opacity: 0;
+      transition: opacity 0.3s;
+    }
+    .btn-primary:hover::before { opacity: 1; }
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 40px rgba(108,92,231,0.4), 0 0 80px rgba(108,92,231,0.15);
+    }
+
+    .btn-ghost {
+      padding: 0.875rem 2.25rem;
+      background: transparent;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      color: var(--text-dim);
+      font-size: 0.9375rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.3s;
+      text-decoration: none;
+    }
+    .btn-ghost:hover {
+      border-color: rgba(255,255,255,0.15);
+      color: var(--text);
+      background: rgba(255,255,255,0.03);
+    }
+
+    /* ─── Orb glow ─── */
+    .orb {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(80px);
+      opacity: 0.4;
+      pointer-events: none;
+      animation: orbFloat 12s ease-in-out infinite alternate;
+    }
+    .orb-1 { width: 500px; height: 500px; background: rgba(108,92,231,0.25); top: 10%; left: -10%; }
+    .orb-2 { width: 400px; height: 400px; background: rgba(0,210,255,0.15); top: 20%; right: -5%; animation-delay: -4s; }
+    .orb-3 { width: 300px; height: 300px; background: rgba(108,92,231,0.15); bottom: 10%; left: 40%; animation-delay: -8s; }
+
+    @keyframes orbFloat {
+      0% { transform: translate(0, 0) scale(1); }
+      100% { transform: translate(40px, -30px) scale(1.1); }
+    }
+
+    /* ─── Sections ─── */
+    section {
+      position: relative;
+      z-index: 1;
+      padding: 8rem 2rem;
+    }
+
+    .section-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    .section-label {
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 1rem;
+    }
+
+    .section-title {
+      font-size: clamp(2rem, 4vw, 3.25rem);
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      line-height: 1.15;
+      margin-bottom: 1.25rem;
+    }
+
+    .section-desc {
+      font-size: 1.125rem;
+      color: var(--text-dim);
+      line-height: 1.7;
+      max-width: 600px;
+    }
+
+    /* ─── What We Do ─── */
+    .what-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5rem;
+      margin-top: 4rem;
+    }
+
+    .what-card {
+      padding: 2.25rem;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      transition: all 0.4s;
+      position: relative;
+      overflow: hidden;
+    }
+    .what-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 1px;
+      background: var(--gradient);
+      opacity: 0;
+      transition: opacity 0.4s;
+    }
+    .what-card:hover {
+      border-color: rgba(108,92,231,0.15);
+      background: rgba(255,255,255,0.04);
+      transform: translateY(-4px);
+    }
+    .what-card:hover::before { opacity: 1; }
+
+    .what-icon {
+      width: 48px; height: 48px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: rgba(108,92,231,0.1);
+      border: 1px solid rgba(108,92,231,0.15);
+      border-radius: 12px;
+      margin-bottom: 1.25rem;
+      font-size: 1.25rem;
+    }
+
+    .what-card h3 {
+      font-size: 1.125rem;
+      font-weight: 600;
+      margin-bottom: 0.75rem;
+      letter-spacing: -0.01em;
+    }
+
+    .what-card p {
+      color: var(--text-dim);
+      font-size: 0.9rem;
+      line-height: 1.65;
+    }
+
+    /* ─── How It Works ─── */
+    .how-steps {
+      display: flex;
+      gap: 2rem;
+      margin-top: 4rem;
+      position: relative;
+    }
+
+    .how-step {
+      flex: 1;
+      text-align: center;
+      padding: 2.5rem 1.5rem;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      position: relative;
+    }
+
+    .step-num {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 3rem;
+      font-weight: 500;
+      background: var(--gradient);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      opacity: 0.5;
+      line-height: 1;
+      margin-bottom: 1.25rem;
+    }
+
+    .how-step h3 {
+      font-size: 1.125rem;
+      font-weight: 600;
+      margin-bottom: 0.75rem;
+    }
+
+    .how-step p {
+      color: var(--text-dim);
+      font-size: 0.875rem;
+      line-height: 1.65;
+    }
+
+    /* ─── Metrics ─── */
+    .metrics {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1.5rem;
+      margin-top: 4rem;
+    }
+
+    .metric {
+      text-align: center;
+      padding: 2.5rem 1.5rem;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+    }
+
+    .metric-value {
+      font-size: 2.75rem;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      background: var(--gradient);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      line-height: 1.2;
+    }
+
+    .metric-label {
+      color: var(--text-dim);
+      font-size: 0.875rem;
+      margin-top: 0.5rem;
+      font-weight: 500;
+    }
+
+    /* ─── CTA Section ─── */
+    .cta-section {
+      text-align: center;
+      padding: 10rem 2rem;
+      position: relative;
+    }
+
+    .cta-glow {
+      position: absolute;
+      width: 600px; height: 600px;
+      background: radial-gradient(circle, rgba(108,92,231,0.12), transparent 70%);
+      top: 50%; left: 50%;
+      transform: translate(-50%, -50%);
+      pointer-events: none;
+    }
+
+    .cta-section h2 {
+      font-size: clamp(2.25rem, 5vw, 3.5rem);
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      margin-bottom: 1rem;
+      position: relative;
+    }
+
+    .cta-section p {
+      color: var(--text-dim);
+      font-size: 1.125rem;
+      margin-bottom: 2.5rem;
+      position: relative;
+    }
+
+    /* ─── Email form ─── */
+    .email-form {
+      display: flex;
+      gap: 0.75rem;
+      max-width: 460px;
+      margin: 0 auto;
+      position: relative;
+    }
+
+    .email-form input {
+      flex: 1;
+      padding: 0.875rem 1.25rem;
+      background: rgba(255,255,255,0.04);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      color: var(--text);
+      font-size: 0.9375rem;
+      font-family: inherit;
+      outline: none;
+      transition: all 0.3s;
+    }
+    .email-form input::placeholder { color: var(--text-muted); }
+    .email-form input:focus {
+      border-color: rgba(108,92,231,0.4);
+      box-shadow: 0 0 0 3px rgba(108,92,231,0.1);
+    }
+
+    .email-form button {
+      padding: 0.875rem 1.75rem;
+      background: var(--gradient);
+      border: none;
+      border-radius: 12px;
+      color: white;
+      font-size: 0.875rem;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.3s;
+    }
+    .email-form button:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 4px 24px rgba(108,92,231,0.4);
+    }
+
+    .form-msg {
+      margin-top: 0.75rem;
+      font-size: 0.8125rem;
+      color: var(--cyan);
+      display: none;
+    }
+
+    /* ─── Footer ─── */
+    footer {
+      position: relative;
+      z-index: 1;
+      padding: 3rem 2rem;
+      border-top: 1px solid var(--border);
+      text-align: center;
+    }
+
+    footer p {
+      color: var(--text-muted);
+      font-size: 0.8125rem;
+    }
+
+    footer a {
+      color: var(--text-dim);
+      text-decoration: none;
+    }
+    footer a:hover { color: var(--text); }
+
+    /* ─── Animations ─── */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: all 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ─── Responsive ─── */
+    @media (max-width: 768px) {
+      .what-grid { grid-template-columns: 1fr; }
+      .how-steps { flex-direction: column; }
+      .metrics { grid-template-columns: repeat(2, 1fr); }
+      .hero-cta { flex-direction: column; align-items: center; }
+      .email-form { flex-direction: column; }
+      .nav-links a:not(.btn-nav) { display: none; }
+      nav { padding: 1rem 1.25rem; }
+    }
+
+    /* ─── Scanline effect ─── */
+    .scanline {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      background: repeating-linear-gradient(
+        0deg,
+        transparent,
+        transparent 2px,
+        rgba(255,255,255,0.003) 2px,
+        rgba(255,255,255,0.003) 4px
+      );
+    }
+
+    /* ─── Terminal ticker ─── */
+    .ticker {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.8125rem;
+      color: var(--text-muted);
+      margin-top: 4rem;
+      animation: fadeUp 0.8s ease-out 0.5s both;
+    }
+
+    .ticker span {
+      color: var(--cyan);
+    }
+  </style>
+</head>
+<body>
+
+<canvas id="particles"></canvas>
+<div class="grid-overlay"></div>
+<div class="scanline"></div>
+
+<!-- Nav -->
+<nav>
+  <div class="logo">agentik</div>
+  <div class="nav-links">
+    <a href="#what">About</a>
+    <a href="#how">How</a>
+    <a href="#cta" class="btn-nav">Get Early Access</a>
+  </div>
+</nav>
+
+<!-- Hero -->
+<section class="hero">
+  <div class="orb orb-1"></div>
+  <div class="orb orb-2"></div>
+  <div class="orb orb-3"></div>
+
+  <div class="badge"><span class="badge-dot"></span> Pre-Seed &middot; Building in Stealth</div>
+
+  <h1>Make any product<br><span class="gradient-text">truly agentic.</span></h1>
+
+  <p class="hero-sub">
+    The infrastructure layer that turns your SaaS into an autonomous agent.
+    No AI team. No 18-month roadmap. Just plug in.
+  </p>
+
+  <div class="hero-cta">
+    <a href="#cta" class="btn-primary">Request Early Access</a>
+    <a href="#what" class="btn-ghost">Learn More</a>
+  </div>
+
+  <p class="ticker">
+    <span>&gt;</span> initializing agent runtime<span class="blink">_</span>
+  </p>
+</section>
+
+<!-- What -->
+<section id="what">
+  <div class="section-inner reveal">
+    <div class="section-label">What We're Building</div>
+    <h2 class="section-title">AI that doesn't just chat.<br>It acts.</h2>
+    <p class="section-desc">
+      Most AI products answer questions. Agentik builds the layer that lets AI
+      take real actions inside your product &mdash; autonomously, securely, adaptively.
+    </p>
+
+    <div class="what-grid">
+      <div class="what-card reveal">
+        <div class="what-icon">&#9889;</div>
+        <h3>Instant Integration</h3>
+        <p>One SDK. Five minutes to deploy. Your product gains agentic capabilities without a single ML hire.</p>
+      </div>
+      <div class="what-card reveal">
+        <div class="what-icon">&#128274;</div>
+        <h3>Your Data Stays Yours</h3>
+        <p>On-premise. On-device. SPII-grade isolation. Data never touches our servers unless you want it to.</p>
+      </div>
+      <div class="what-card reveal">
+        <div class="what-icon">&#9881;</div>
+        <h3>Adaptive Intelligence</h3>
+        <p>The agent learns your domain. Custom fine-tuning per client. Gets smarter with every interaction.</p>
+      </div>
+      <div class="what-card reveal">
+        <div class="what-icon">&#127759;</div>
+        <h3>Connects Everything</h3>
+        <p>Plug-and-play adapters for the tools your teams already use. Zero-engineering data onboarding.</p>
+      </div>
+      <div class="what-card reveal">
+        <div class="what-icon">&#128065;</div>
+        <h3>Beyond Chatbots</h3>
+        <p>Real browser-level actions &mdash; clicking, navigating, filling forms, verifying outcomes. Not just text.</p>
+      </div>
+      <div class="what-card reveal">
+        <div class="what-icon">&#9878;</div>
+        <h3>Enterprise Ready</h3>
+        <p>SOC 2 path. SSO. Audit logs. Role-based access. Built for security-conscious organizations from day one.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- How -->
+<section id="how" style="border-top: 1px solid var(--border);">
+  <div class="section-inner reveal">
+    <div class="section-label">How It Works</div>
+    <h2 class="section-title">From zero to agentic<br>in three steps.</h2>
+
+    <div class="how-steps">
+      <div class="how-step reveal">
+        <div class="step-num">01</div>
+        <h3>Drop in the SDK</h3>
+        <p>One script tag or npm install. Agentik attaches to your product's frontend and backend.</p>
+      </div>
+      <div class="how-step reveal">
+        <div class="step-num">02</div>
+        <h3>Connect your data</h3>
+        <p>Pick from pre-built adapters or point to your API. The agent understands your domain instantly.</p>
+      </div>
+      <div class="how-step reveal">
+        <div class="step-num">03</div>
+        <h3>Your product thinks</h3>
+        <p>Users interact with an agent that understands context, takes actions, and learns &mdash; inside your app.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Market -->
+<section style="border-top: 1px solid var(--border);">
+  <div class="section-inner reveal">
+    <div class="section-label">The Opportunity</div>
+    <h2 class="section-title">The agentic era is here.<br>The infrastructure isn't.</h2>
+    <p class="section-desc">
+      Every SaaS company wants AI agents. Very few can build them.
+      We're building the picks and shovels.
+    </p>
+
+    <div class="metrics">
+      <div class="metric reveal">
+        <div class="metric-value">$57B</div>
+        <div class="metric-label">Agentic AI TAM by 2030</div>
+      </div>
+      <div class="metric reveal">
+        <div class="metric-value">94%</div>
+        <div class="metric-label">Want AI. Can't build it.</div>
+      </div>
+      <div class="metric reveal">
+        <div class="metric-value">$400K</div>
+        <div class="metric-label">Cost of one ML engineer/yr</div>
+      </div>
+      <div class="metric reveal">
+        <div class="metric-value">5 min</div>
+        <div class="metric-label">Time to deploy Agentik</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section id="cta" class="cta-section">
+  <div class="cta-glow"></div>
+  <h2 class="reveal">Be the first to know.</h2>
+  <p class="reveal">We're onboarding design partners. Get early access before public launch.</p>
+  <form class="email-form reveal" id="waitlist-form">
+    <input type="email" placeholder="you@company.com" required id="email-input">
+    <button type="submit">Join Waitlist</button>
+  </form>
+  <p class="form-msg" id="form-msg">You're on the list. We'll be in touch.</p>
+</section>
+
+<!-- Footer -->
+<footer>
+  <p>&copy; 2026 Agentik &middot; <a href="mailto:sanath@browserstack.com">Contact</a></p>
+</footer>
+
+<script>
+// ─── Particle canvas ──────────────────────────────────────────────────
+const canvas = document.getElementById('particles');
+const ctx = canvas.getContext('2d');
+let W, H, particles = [];
+
+function resize() {
+  W = canvas.width = window.innerWidth;
+  H = canvas.height = window.innerHeight;
+}
+resize();
+window.addEventListener('resize', resize);
+
+class Particle {
+  constructor() { this.reset(); }
+  reset() {
+    this.x = Math.random() * W;
+    this.y = Math.random() * H;
+    this.r = Math.random() * 1.2 + 0.3;
+    this.dx = (Math.random() - 0.5) * 0.3;
+    this.dy = (Math.random() - 0.5) * 0.3;
+    this.alpha = Math.random() * 0.4 + 0.05;
+  }
+  update() {
+    this.x += this.dx;
+    this.y += this.dy;
+    if (this.x < 0 || this.x > W || this.y < 0 || this.y > H) this.reset();
+  }
+  draw() {
+    ctx.beginPath();
+    ctx.arc(this.x, this.y, this.r, 0, Math.PI * 2);
+    ctx.fillStyle = `rgba(108,92,231,${this.alpha})`;
+    ctx.fill();
+  }
+}
+
+for (let i = 0; i < 80; i++) particles.push(new Particle());
+
+function animateParticles() {
+  ctx.clearRect(0, 0, W, H);
+  particles.forEach(p => { p.update(); p.draw(); });
+
+  // Draw connections
+  for (let i = 0; i < particles.length; i++) {
+    for (let j = i + 1; j < particles.length; j++) {
+      const dx = particles[i].x - particles[j].x;
+      const dy = particles[i].y - particles[j].y;
+      const dist = Math.sqrt(dx * dx + dy * dy);
+      if (dist < 120) {
+        ctx.beginPath();
+        ctx.moveTo(particles[i].x, particles[i].y);
+        ctx.lineTo(particles[j].x, particles[j].y);
+        ctx.strokeStyle = `rgba(108,92,231,${0.06 * (1 - dist / 120)})`;
+        ctx.stroke();
+      }
+    }
+  }
+  requestAnimationFrame(animateParticles);
+}
+animateParticles();
+
+// ─── Scroll reveal ────────────────────────────────────────────────────
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      e.target.classList.add('visible');
+    }
+  });
+}, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+
+document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+// ─── Blink cursor ─────────────────────────────────────────────────────
+const blink = document.querySelector('.blink');
+if (blink) {
+  setInterval(() => {
+    blink.style.opacity = blink.style.opacity === '0' ? '1' : '0';
+  }, 530);
+}
+
+// ─── Waitlist form ────────────────────────────────────────────────────
+document.getElementById('waitlist-form').addEventListener('submit', (e) => {
+  e.preventDefault();
+  const email = document.getElementById('email-input').value;
+  // For now, just show confirmation. Wire to backend later.
+  document.getElementById('form-msg').style.display = 'block';
+  document.getElementById('email-input').value = '';
+  console.log('Waitlist signup:', email);
+});
+</script>
+
+</body>
+</html>
