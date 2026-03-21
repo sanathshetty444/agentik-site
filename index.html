@@ -79,8 +79,8 @@
       background-repeat: repeat; background-size: 256px;
     }
 
-    /* ─── WebGL Canvas ─── */
-    #webgl {
+    /* ─── Network Canvas ─── */
+    #netCanvas {
       position: fixed; inset: 0; z-index: 0;
     }
 
@@ -575,8 +575,8 @@
   <div class="loader-bar"></div>
 </div>
 
-<!-- WebGL Background -->
-<canvas id="webgl"></canvas>
+<!-- Network Background -->
+<canvas id="netCanvas"></canvas>
 <div class="vignette"></div>
 <div class="top-fade"></div>
 
@@ -746,230 +746,146 @@
 
 <footer>
   <p>&copy; 2026 Agentik</p>
-  <a href="mailto:sanath@browserstack.com">Contact</a>
+  <a href="mailto:sanathshetty444@gmail.com">Contact</a>
 </footer>
 
 <script>
 // ═══════════════════════════════════════════════════════════════════════
-//  WebGL Neural Network Background
+//  Neural Network Background — Canvas 2D (lightweight, 60fps)
 // ═══════════════════════════════════════════════════════════════════════
 (function() {
-  const canvas = document.getElementById('webgl');
-  const gl = canvas.getContext('webgl', { alpha: true, antialias: true, premultipliedAlpha: false });
-  if (!gl) return;
-
-  let W, H, dpr;
-  let mouseX = 0.5, mouseY = 0.5;
-  let time = 0;
+  const canvas = document.getElementById('netCanvas');
+  const ctx = canvas.getContext('2d');
+  let W, H;
+  let mx = -9999, my = -9999;
+  let scrollY = 0;
+  const NODES = [];
+  const NODE_COUNT = 40;
+  const CONNECT_DIST = 220;
+  const MOUSE_RADIUS = 200;
 
   function resize() {
-    dpr = Math.min(window.devicePixelRatio, 2);
     W = window.innerWidth;
     H = window.innerHeight;
-    canvas.width = W * dpr;
-    canvas.height = H * dpr;
+    canvas.width = W;
+    canvas.height = H;
     canvas.style.width = W + 'px';
     canvas.style.height = H + 'px';
-    gl.viewport(0, 0, W * dpr, H * dpr);
   }
 
-  // ─── Shader sources ───
-  const vertSrc = `
-    attribute vec2 aPosition;
-    void main() {
-      gl_Position = vec4(aPosition, 0.0, 1.0);
+  // Seed nodes across full viewport
+  function initNodes() {
+    NODES.length = 0;
+    for (let i = 0; i < NODE_COUNT; i++) {
+      NODES.push({
+        x: Math.random() * W,
+        y: Math.random() * H,
+        vx: (Math.random() - 0.5) * 0.4,
+        vy: (Math.random() - 0.5) * 0.4,
+        r: Math.random() * 2 + 1.5,
+        phase: Math.random() * Math.PI * 2,
+      });
     }
-  `;
-
-  // Full-screen fragment shader: procedural neural network
-  const fragSrc = `
-    precision highp float;
-    uniform vec2 uResolution;
-    uniform float uTime;
-    uniform vec2 uMouse;
-    uniform float uScroll;
-
-    #define PI 3.14159265
-    #define NODE_COUNT 18
-    #define PULSE_SPEED 1.8
-
-    // Hash for pseudo-random node positions
-    vec2 hash(float n) {
-      return fract(sin(vec2(n, n + 1.0) * vec2(127.1, 311.7)) * 43758.5453);
-    }
-
-    // Smooth noise for organic movement
-    float noise(vec2 p) {
-      vec2 i = floor(p);
-      vec2 f = fract(p);
-      f = f * f * (3.0 - 2.0 * f);
-      float a = dot(hash(i.x + i.y * 57.0), vec2(1.0));
-      float b = dot(hash(i.x + 1.0 + i.y * 57.0), vec2(1.0));
-      float c = dot(hash(i.x + (i.y + 1.0) * 57.0), vec2(1.0));
-      float d = dot(hash(i.x + 1.0 + (i.y + 1.0) * 57.0), vec2(1.0));
-      return mix(mix(a, b, f.x), mix(c, d, f.x), f.y);
-    }
-
-    void main() {
-      vec2 uv = gl_FragCoord.xy / uResolution;
-      vec2 aspect = vec2(uResolution.x / uResolution.y, 1.0);
-      vec2 p = uv * aspect;
-      vec2 mouse = uMouse * aspect;
-
-      float scrollOff = uScroll * 0.0003;
-
-      // Dark base
-      vec3 col = vec3(0.012, 0.012, 0.024);
-
-      // ─── Neural nodes ───
-      float nodeGlow = 0.0;
-      float connectionGlow = 0.0;
-
-      // Precompute node positions
-      vec2 nodes[NODE_COUNT];
-      float nodePhase[NODE_COUNT];
-      for (int i = 0; i < NODE_COUNT; i++) {
-        vec2 base = hash(float(i) * 3.7);
-        float fi = float(i);
-        float drift = uTime * 0.08;
-        nodes[i] = vec2(
-          base.x + sin(drift + fi * 0.9) * 0.06 + sin(drift * 0.7 + fi * 1.3) * 0.03,
-          base.y + cos(drift * 0.8 + fi * 1.1) * 0.05 + scrollOff
-        ) * aspect;
-        nodePhase[i] = sin(uTime * PULSE_SPEED + fi * 0.8) * 0.5 + 0.5;
-      }
-
-      // Draw connections between nearby nodes
-      for (int i = 0; i < NODE_COUNT; i++) {
-        for (int j = 0; j < NODE_COUNT; j++) {
-          if (i >= j) continue;
-          float d = distance(nodes[i], nodes[j]);
-          if (d < 0.45) {
-            // Line SDF: distance from point to line segment
-            vec2 pa = p - nodes[i];
-            vec2 ba = nodes[j] - nodes[i];
-            float h = clamp(dot(pa, ba) / dot(ba, ba), 0.0, 1.0);
-            float lineDist = length(pa - ba * h);
-
-            // Traveling pulse
-            float pulse = sin(h * PI * 3.0 - uTime * 2.5 + float(i)) * 0.5 + 0.5;
-            float fadeByDist = 1.0 - d / 0.45;
-
-            // Mouse proximity brightens
-            float mouseDist = min(distance(nodes[i], mouse), distance(nodes[j], mouse));
-            float mouseBoost = smoothstep(0.3, 0.0, mouseDist) * 0.6;
-
-            float lineAlpha = smoothstep(0.003, 0.0, lineDist) * fadeByDist * (0.12 + pulse * 0.15 + mouseBoost);
-            connectionGlow += lineAlpha;
-          }
-        }
-      }
-
-      // Draw nodes
-      for (int i = 0; i < NODE_COUNT; i++) {
-        float d = distance(p, nodes[i]);
-        float mouseDist = distance(nodes[i], mouse);
-        float mouseInfluence = smoothstep(0.35, 0.0, mouseDist);
-
-        // Core glow
-        float coreSize = 0.006 + nodePhase[i] * 0.003 + mouseInfluence * 0.008;
-        float core = smoothstep(coreSize, 0.0, d);
-
-        // Outer halo
-        float haloSize = 0.04 + mouseInfluence * 0.04;
-        float halo = smoothstep(haloSize, 0.0, d) * (0.06 + mouseInfluence * 0.12);
-
-        // Ring pulse
-        float ringDist = abs(d - 0.02 - mouseInfluence * 0.015);
-        float ring = smoothstep(0.003, 0.0, ringDist) * nodePhase[i] * (0.08 + mouseInfluence * 0.15);
-
-        nodeGlow += core * 0.7 + halo + ring;
-      }
-
-      // Compose colors
-      vec3 accentPurple = vec3(0.486, 0.424, 0.941); // #7c6cf0
-      vec3 accentCyan = vec3(0.0, 0.832, 1.0); // #00d4ff
-
-      // Connections: purple to cyan gradient
-      col += mix(accentPurple, accentCyan, 0.3 + sin(uTime * 0.3) * 0.2) * connectionGlow;
-
-      // Nodes: brighter, whiter core
-      col += mix(accentPurple, vec3(0.9, 0.85, 1.0), 0.5) * nodeGlow;
-
-      // Subtle radial vignette glow at center
-      float centerDist = distance(uv, vec2(0.5, 0.4));
-      col += accentPurple * 0.015 * smoothstep(0.7, 0.0, centerDist);
-
-      // Mouse proximity ambient glow
-      float mDist = distance(uv, uMouse);
-      col += mix(accentPurple, accentCyan, 0.5) * 0.03 * smoothstep(0.4, 0.0, mDist);
-
-      // Very subtle scan line
-      float scan = sin(gl_FragCoord.y * 0.8 + uTime * 2.0) * 0.5 + 0.5;
-      col += vec3(0.003) * scan;
-
-      gl_FragColor = vec4(col, 1.0);
-    }
-  `;
-
-  // ─── Compile shaders ───
-  function createShader(type, src) {
-    const s = gl.createShader(type);
-    gl.shaderSource(s, src);
-    gl.compileShader(s);
-    if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) {
-      console.error(gl.getShaderInfoLog(s));
-      return null;
-    }
-    return s;
   }
-
-  const vs = createShader(gl.VERTEX_SHADER, vertSrc);
-  const fs = createShader(gl.FRAGMENT_SHADER, fragSrc);
-  if (!vs || !fs) return;
-
-  const program = gl.createProgram();
-  gl.attachShader(program, vs);
-  gl.attachShader(program, fs);
-  gl.linkProgram(program);
-  if (!gl.getProgramParameter(program, gl.LINK_STATUS)) {
-    console.error(gl.getProgramInfoLog(program));
-    return;
-  }
-  gl.useProgram(program);
-
-  // Full-screen quad
-  const buf = gl.createBuffer();
-  gl.bindBuffer(gl.ARRAY_BUFFER, buf);
-  gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1,-1, 1,-1, -1,1, 1,1]), gl.STATIC_DRAW);
-  const aPos = gl.getAttribLocation(program, 'aPosition');
-  gl.enableVertexAttribArray(aPos);
-  gl.vertexAttribPointer(aPos, 2, gl.FLOAT, false, 0, 0);
-
-  // Uniforms
-  const uRes = gl.getUniformLocation(program, 'uResolution');
-  const uTime = gl.getUniformLocation(program, 'uTime');
-  const uMouse = gl.getUniformLocation(program, 'uMouse');
-  const uScroll = gl.getUniformLocation(program, 'uScroll');
 
   resize();
-  window.addEventListener('resize', resize);
+  initNodes();
+  window.addEventListener('resize', () => { resize(); initNodes(); });
+  document.addEventListener('mousemove', (e) => { mx = e.clientX; my = e.clientY; });
+  window.addEventListener('scroll', () => { scrollY = window.pageYOffset; }, { passive: true });
 
-  document.addEventListener('mousemove', (e) => {
-    mouseX = e.clientX / W;
-    mouseY = 1.0 - e.clientY / H; // flip Y for GL
-  });
+  function render(t) {
+    ctx.clearRect(0, 0, W, H);
+    const time = t * 0.001;
 
-  function render() {
-    time += 0.016;
-    gl.uniform2f(uRes, W * dpr, H * dpr);
-    gl.uniform1f(uTime, time);
-    gl.uniform2f(uMouse, mouseX, mouseY);
-    gl.uniform1f(uScroll, window.pageYOffset);
-    gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+    // Update nodes
+    for (const n of NODES) {
+      n.x += n.vx;
+      n.y += n.vy;
+
+      // Wrap around
+      if (n.x < -20) n.x = W + 20;
+      if (n.x > W + 20) n.x = -20;
+      if (n.y < -20) n.y = H + 20;
+      if (n.y > H + 20) n.y = -20;
+
+      // Mouse attraction (gentle pull)
+      const ddx = mx - n.x, ddy = my - n.y;
+      const md = Math.sqrt(ddx * ddx + ddy * ddy);
+      if (md < MOUSE_RADIUS && md > 1) {
+        const force = (MOUSE_RADIUS - md) / MOUSE_RADIUS * 0.008;
+        n.vx += (ddx / md) * force;
+        n.vy += (ddy / md) * force;
+      }
+
+      // Dampen velocity
+      n.vx *= 0.998;
+      n.vy *= 0.998;
+    }
+
+    // Scroll offset for parallax feel
+    const sOff = scrollY * 0.15;
+
+    // Draw connections
+    for (let i = 0; i < NODE_COUNT; i++) {
+      const a = NODES[i];
+      const ay = a.y - sOff % H;
+      for (let j = i + 1; j < NODE_COUNT; j++) {
+        const b = NODES[j];
+        const by = b.y - sOff % H;
+        const dx = a.x - b.x, dy = ay - by;
+        const dist = Math.sqrt(dx * dx + dy * dy);
+        if (dist < CONNECT_DIST) {
+          const alpha = (1 - dist / CONNECT_DIST) * 0.15;
+
+          // Traveling pulse along connection
+          const pulse = (Math.sin(time * 2 + i + j * 0.5) * 0.5 + 0.5) * 0.12;
+
+          // Mouse proximity boost
+          const midX = (a.x + b.x) / 2, midY = (ay + by) / 2;
+          const mDist = Math.sqrt((mx - midX) ** 2 + (my - midY) ** 2);
+          const mBoost = mDist < MOUSE_RADIUS ? (1 - mDist / MOUSE_RADIUS) * 0.2 : 0;
+
+          ctx.beginPath();
+          ctx.moveTo(a.x, ay);
+          ctx.lineTo(b.x, by);
+          ctx.strokeStyle = `rgba(124,108,240,${alpha + pulse + mBoost})`;
+          ctx.lineWidth = 0.8;
+          ctx.stroke();
+        }
+      }
+    }
+
+    // Draw nodes
+    for (const n of NODES) {
+      const ny = n.y - sOff % H;
+      const pulse = Math.sin(time * 1.5 + n.phase) * 0.5 + 0.5;
+      const mDist = Math.sqrt((mx - n.x) ** 2 + (my - ny) ** 2);
+      const mInfluence = mDist < MOUSE_RADIUS ? (1 - mDist / MOUSE_RADIUS) : 0;
+
+      const r = n.r + pulse * 1 + mInfluence * 3;
+      const alpha = 0.3 + pulse * 0.3 + mInfluence * 0.4;
+
+      // Outer glow
+      const grad = ctx.createRadialGradient(n.x, ny, 0, n.x, ny, r * 6);
+      grad.addColorStop(0, `rgba(124,108,240,${alpha * 0.3})`);
+      grad.addColorStop(0.5, `rgba(0,212,255,${alpha * 0.08})`);
+      grad.addColorStop(1, 'rgba(0,0,0,0)');
+      ctx.beginPath();
+      ctx.arc(n.x, ny, r * 6, 0, Math.PI * 2);
+      ctx.fillStyle = grad;
+      ctx.fill();
+
+      // Core
+      ctx.beginPath();
+      ctx.arc(n.x, ny, r, 0, Math.PI * 2);
+      ctx.fillStyle = `rgba(180,170,255,${alpha})`;
+      ctx.fill();
+    }
+
     requestAnimationFrame(render);
   }
-  render();
+  requestAnimationFrame(render);
 })();
 
 // ═══════════════════════════════════════════════════════════════════════
@@ -1065,11 +981,20 @@ document.querySelectorAll('a[href^="#"]').forEach(a => {
   });
 });
 
-// ─── Waitlist ───
+// ─── Waitlist (sends email via formsubmit.co — free, no signup) ───
 document.getElementById('waitlist-form').addEventListener('submit', (e) => {
   e.preventDefault();
+  const email = document.getElementById('email-input').value;
+  fetch('https://formsubmit.co/ajax/sanathshetty444@gmail.com', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+    body: JSON.stringify({
+      email: email,
+      _subject: 'New Agentik Waitlist Signup',
+      message: email + ' wants early access to Agentik'
+    })
+  }).catch(() => {});
   document.getElementById('form-msg').style.display = 'block';
-  console.log('Waitlist:', document.getElementById('email-input').value);
   document.getElementById('email-input').value = '';
 });
 </script>
