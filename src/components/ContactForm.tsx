@@ -109,7 +109,7 @@ export default function ContactForm({ bookingUrl, email, accessKey, turnstileSit
       <div class="cf-success" role="status" aria-live="polite">
         <span class="cf-mark" aria-hidden="true" />
         <p class="label ok">Enquiry received</p>
-        <h2 class="h3">Enquiry received. You will hear from Sanath Shetty within one working day.</h2>
+        <h2 class="h3">Enquiry received. You will hear from our founder within one working day.</h2>
         <p class="muted">If you would rather talk sooner, pick a slot now.</p>
         <a href={bookingUrl} class="btn btn-primary btn-lg" target="_blank" rel="noopener" onClick={() => window.trackAgentik?.("booking_click", { location: "form_success" })}>
           Book a discovery call
