@@ -6,6 +6,7 @@ stack: ["Python", "Postgres", "Claude", "Temporal", "Metabase"]
 pattern: "Classify, aggregate, brief, with HITL on customer-facing output"
 status: "anonymised"
 order: 5
+takeaway: "Reviews, tickets and POS data from every outlet are classified and aggregated into a weekly brief that says what to fix, not what the numbers were. Anything customer-facing, such as review replies, passes a human before it leaves."
 ---
 
 ## The operational problem

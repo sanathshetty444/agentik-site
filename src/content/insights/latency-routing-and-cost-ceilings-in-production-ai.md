@@ -6,6 +6,7 @@ readMinutes: 4
 tags: ["Infrastructure", "Cost"]
 service: "ai-infrastructure"
 work: "grounded-spec-agent"
+takeaway: "Route each request to the cheapest model class that passes the evaluation set, cascade upward on failure, and enforce per-request cost ceilings and timeouts. Streaming and caching buy perceived latency; per-feature observability keeps spend honest."
 ---
 
 Most AI features start with one model, the largest one that passed the demo, called for every request. It is the right way to start and the wrong way to ship. Within a few months the bill is dominated by requests that a smaller model would have handled, p95 latency is set by the slowest provider, and nobody can say what a single feature costs per user.

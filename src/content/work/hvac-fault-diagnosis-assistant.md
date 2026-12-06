@@ -6,6 +6,7 @@ stack: ["Python", "Postgres", "pgvector", "Claude", "OpenTelemetry"]
 pattern: "Telemetry-grounded RAG with confidence gating"
 status: "anonymised"
 order: 1
+takeaway: "Field diagnosis improves when the assistant reasons over live telemetry and the equipment's own manuals, then ranks faults with cited evidence. Low-confidence cases route to a senior technician instead of guessing."
 ---
 
 ## The operational problem

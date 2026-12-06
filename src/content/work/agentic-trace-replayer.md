@@ -6,6 +6,7 @@ stack: ["TypeScript", "Postgres", "OpenTelemetry", "Vitest", "GitHub Actions"]
 pattern: "Event-sourced replay harness"
 status: "internal"
 order: 7
+takeaway: "Every span of an agent run is event-sourced so any failure can be replayed byte for byte with tool calls stubbed from the recording. A CI harness asserts on trajectories, turning agent bugs from debates into regressions."
 ---
 
 ## The operational problem

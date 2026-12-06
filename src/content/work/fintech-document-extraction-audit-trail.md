@@ -6,6 +6,7 @@ stack: ["Python", "Postgres", "Document layout models", "Claude", "S3"]
 pattern: "Traceable document extraction with review queue"
 status: "anonymised"
 order: 2
+takeaway: "Every extracted field carries a confidence score and a pointer to its source region on the page, so any value can be traced back for a regulator. Low-confidence fields go to a human review queue, and corrections feed the evaluation set."
 ---
 
 ## The operational problem

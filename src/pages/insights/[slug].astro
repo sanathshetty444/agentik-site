@@ -20,8 +20,8 @@ const iso = d.date.toISOString().slice(0, 10);
 const date = d.date.toLocaleDateString("en-GB", { day: "2-digit", month: "long", year: "numeric" });
 const url = `${site.url}/insights/${entry.id}`;
 const jsonLd = [
-  { "@context": "https://schema.org", "@type": "TechArticle", headline: d.title, description: d.summary, datePublished: iso, dateModified: iso,
-    author: { "@type": "Person", name: site.founder }, publisher: { "@type": "Organization", name: "Agentik", url: site.url }, mainEntityOfPage: url, url, keywords: d.tags.join(", "), image: `${site.url}/og/insights-${entry.id}.png` },
+  { "@context": "https://schema.org", "@type": "TechArticle", headline: d.title, description: d.summary, abstract: d.takeaway ?? d.summary, datePublished: iso, dateModified: iso,
+    author: { "@type": "Person", "@id": `${site.url}/#founder`, name: site.founder, url: `${site.url}/about/` }, publisher: { "@type": "Organization", "@id": `${site.url}/#organization`, name: "Agentik", url: site.url }, mainEntityOfPage: url, url, keywords: d.tags.join(", "), image: `${site.url}/og/insights-${entry.id}.png` },
   { "@context": "https://schema.org", "@type": "BreadcrumbList", itemListElement: [
     { "@type": "ListItem", position: 1, name: "Home", item: site.url + "/" },
     { "@type": "ListItem", position: 2, name: "Insights", item: site.url + "/insights" },
@@ -44,6 +44,12 @@ const title = d.title.length > 42 ? d.title : `${d.title} — Agentik`;
           <h1 class="h1">{d.title}</h1>
           <p class="lead">{d.summary}</p>
         </div>
+        {d.takeaway && (
+          <aside class="tldr reveal" aria-labelledby="tldr-h">
+            <p id="tldr-h" class="label">Key takeaway // TL;DR</p>
+            <p class="tldr-text">{d.takeaway}</p>
+          </aside>
+        )}
       </div>
     </header>
 
@@ -94,6 +100,8 @@ const title = d.title.length > 42 ? d.title : `${d.title} — Agentik`;
   .crumbs a:hover { color: var(--text); }
   .post-head { padding-bottom: var(--s-7); }
   .post-head-inner { max-width: 52rem; }
+  .tldr { border: 1px solid var(--border); border-left: 2px solid var(--cyan); background: var(--surface-1); padding: var(--s-4) var(--s-5); display: grid; gap: var(--s-2); max-width: 52rem; margin-top: var(--s-6); }
+  .tldr-text { color: var(--text); font-size: 1.0625rem; line-height: 1.6; }
   .post-meta { display: flex; flex-wrap: wrap; gap: var(--s-3); align-items: center; }
   .post-layout { display: grid; gap: var(--s-7); }
   @media (min-width: 1024px) { .post-layout { grid-template-columns: 240px 1fr; gap: var(--s-9); } .post-side { position: sticky; top: 96px; align-self: start; } }

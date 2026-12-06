@@ -18,11 +18,17 @@ const id = entry.id;
 const statusLabel = { internal: "Lab · Internal build", anonymised: "Client work · Anonymised", client: "Client work" }[d.status];
 const statusText = { internal: "Internal build", anonymised: "Client engagement, anonymised", client: "Client engagement" }[d.status];
 const related = (await getCollection("insights")).filter((p) => p.data.work === entry.id).slice(0, 2);
-const jsonLd = { "@context": "https://schema.org", "@type": "BreadcrumbList", itemListElement: [
-  { "@type": "ListItem", position: 1, name: "Home", item: site.url + "/" },
-  { "@type": "ListItem", position: 2, name: "Work", item: site.url + "/work" },
-  { "@type": "ListItem", position: 3, name: d.title, item: `${site.url}/work/${entry.id}` },
-] };
+const url = `${site.url}/work/${entry.id}/`;
+const jsonLd = [
+  { "@context": "https://schema.org", "@type": "TechArticle", headline: d.title, description: d.summary, abstract: d.takeaway ?? d.summary,
+    author: { "@type": "Person", "@id": `${site.url}/#founder`, name: site.founder }, publisher: { "@type": "Organization", "@id": `${site.url}/#organization`, name: "Agentik", url: site.url },
+    datePublished: "2026-12-06", dateModified: "2026-12-06", mainEntityOfPage: url, url, keywords: [d.pattern, ...d.stack].join(", "), image: `${site.url}/og/work-${entry.id}.png`, about: d.pattern },
+  { "@context": "https://schema.org", "@type": "BreadcrumbList", itemListElement: [
+    { "@type": "ListItem", position: 1, name: "Home", item: site.url + "/" },
+    { "@type": "ListItem", position: 2, name: "Work", item: site.url + "/work/" },
+    { "@type": "ListItem", position: 3, name: d.title, item: url },
+  ] },
+];
 const title = `${d.title} — Agentik`;
 ---
 <Base title={title} description={d.summary} path={`/work/${entry.id}`} ogSlug={`work-${entry.id}`} jsonLd={jsonLd}>
@@ -37,6 +43,12 @@ const title = `${d.title} — Agentik`;
             <p class="lead">{d.summary}</p>
           </div>
         </div>
+        {d.takeaway && (
+          <aside class="tldr reveal" aria-labelledby="tldr-h">
+            <p id="tldr-h" class="label">Key takeaway // TL;DR</p>
+            <p class="tldr-text">{d.takeaway}</p>
+          </aside>
+        )}
         <div class="cs-diagram glyph-live reveal">
           <div class="cs-diagram-head"><span class="mono faint">SYSTEM_DIAGRAM // {entry.id}</span><span class="mono faint">{d.pattern}</span></div>
           <ArchGlyph id={id} detailed />
@@ -71,6 +83,8 @@ const title = `${d.title} — Agentik`;
   .cs-head { padding-bottom: var(--s-7); }
   .cs-head-grid { max-width: 52rem; margin-bottom: var(--s-7); }
   .cs-head-grid .chip { justify-self: start; }
+  .tldr { border: 1px solid var(--border); border-left: 2px solid var(--cyan); background: var(--surface-1); padding: var(--s-4) var(--s-5); display: grid; gap: var(--s-2); max-width: 52rem; margin-bottom: var(--s-7); }
+  .tldr-text { color: var(--text); font-size: 1.0625rem; line-height: 1.6; }
   .cs-diagram { border: 1px solid var(--border); background: var(--surface-1); border-radius: var(--radius-cell); padding: var(--s-4); }
   .cs-diagram-head { display: flex; justify-content: space-between; gap: var(--s-4); font-size: 11px; letter-spacing: 0.06em; margin-bottom: var(--s-3); }
   .cs-layout { display: grid; gap: var(--s-7); }

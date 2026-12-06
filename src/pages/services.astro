@@ -7,7 +7,16 @@ import Button from "../components/ui/Button.astro";
 import Engagements from "../sections/Engagements.astro";
 import CTABand from "../components/CTABand.astro";
 const services = (await getCollection("services")).sort((a, b) => a.data.index.localeCompare(b.data.index));
+const faqs = [
+  { q: "How does Agentik prevent RAG hallucinations and enforce document permissions?", a: "Permissions are applied as a pre-filter at retrieval time, never after generation, so a restricted document cannot reach the model. Retrieval is hybrid (BM25 plus dense embeddings) with a cross-encoder reranker, chunking keeps tables and sections intact, and every answer cites its sources. A faithfulness and relevance evaluation set runs on each release and blocks regressions." },
+  { q: "What is the typical timeline from discovery to a production AI MVP?", a: "Most project builds run 6 to 12 weeks end to end: one to two weeks of discovery to define success criteria and an evaluation set, one to two weeks of design with a working thin slice of the riskiest path, three to six weeks of build with weekly demos, and one to two weeks of evaluation and launch preparation." },
+  { q: "How are LLM inference cost ceilings and latency budgets enforced?", a: "Every feature gets a per-request cost ceiling and a latency budget configured as code, not left to the model. Requests route to the cheapest model class that passes the evaluation set and cascade upward only on failure. Timeouts, retries, fallbacks and prompt or semantic caching are first-class, and cost is traced per feature so spend is visible before it surprises anyone." },
+  { q: "Who owns the code, and how is it handed over?", a: "You do. All code, infrastructure definitions, prompts and evaluation data are delivered in your repositories under your accounts from the first week. Handover includes documentation written during the build, runbooks, and pairing sessions; the exit criterion for an engagement is your team shipping a change to the system without us." },
+  { q: "Does Agentik work with startups outside India?", a: "Yes. Agentik is based in India and works globally, with clients across time zones. Engagements run asynchronously by default with a fixed weekly demo and written updates, and discovery calls are scheduled around your working hours. Budgets are quoted in rupees or dollars, whichever suits you." },
+  { q: "When should I choose architecture advisory instead of a project build?", a: "Choose advisory when the decision is the risk: a live system misbehaving on quality, latency or cost, a platform choice with real money behind it, or technical due diligence on a vendor. It is short and ends in a written recommendation. Choose a project build when the problem is defined and you need a production system delivered, not an opinion." },
+];
 const jsonLd = [
+  { "@context": "https://schema.org", "@type": "FAQPage", mainEntity: faqs.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })) },
   { "@context": "https://schema.org", "@type": "BreadcrumbList", itemListElement: [
     { "@type": "ListItem", position: 1, name: "Home", item: site.url + "/" },
     { "@type": "ListItem", position: 2, name: "Services", item: site.url + "/services" },
@@ -18,7 +27,7 @@ const jsonLd = [
   })),
 ];
 ---
-<Base title="AI product engineering and automation — Agentik" description="LLM applications, workflow automation, RAG and knowledge systems, and the platform engineering underneath. Problem first, technology second." path="/services" ogSlug="services" jsonLd={jsonLd}>
+<Base title="AI Product, RAG & Workflow Engineering — Agentik" description="LLM applications, workflow automation, RAG and knowledge systems, and the platform engineering underneath. Problem first, technology second." path="/services" ogSlug="services" jsonLd={jsonLd}>
   <section class="section page-head divider-b">
     <div class="container">
       <div class="section-head">
@@ -68,7 +77,27 @@ const jsonLd = [
   ))}
 
   <Engagements index="05" heading="Three ways to work together" />
-  <CTABand index="06" heading="Which of these problems is yours?" location="services_cta" />
+
+  <section id="faq" class="section divider-b" aria-labelledby="faq-h">
+    <div class="container">
+      <div class="section-head">
+        <SectionLabel index="06" label="Common engineering questions" />
+        <h2 id="faq-h" class="h2 reveal">Questions buyers ask before the first call</h2>
+        <p class="lead reveal">Straight answers to the six questions that come up most. Anything else, ask on the call.</p>
+      </div>
+      <div class="matrix faq-grid">
+        {faqs.map((f, i) => (
+          <article class="cell faq-cell">
+            <p class="label">{String(i + 1).padStart(2, "0")} /</p>
+            <h3 class="h3 faq-q">{f.q}</h3>
+            <p class="muted faq-a">{f.a}</p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <CTABand index="07" heading="Which of these problems is yours?" location="services_cta" />
 </Base>
 
 <style>
@@ -85,4 +114,8 @@ const jsonLd = [
   .svc-matrix { grid-template-columns: 1fr; }
   @media (min-width: 640px) { .svc-matrix { grid-template-columns: 1fr 1fr; } }
   .list li { font-size: 0.9375rem; }
+  .faq-grid { grid-template-columns: 1fr; }
+  @media (min-width: 768px) { .faq-grid { grid-template-columns: 1fr 1fr; } }
+  .faq-q { font-size: 1.125rem; }
+  .faq-a { font-size: 0.9375rem; }
 </style>

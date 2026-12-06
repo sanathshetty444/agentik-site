@@ -6,6 +6,7 @@ stack: ["TypeScript", "Python", "Postgres", "OpenTelemetry", "GitHub Actions"]
 pattern: "Replay-based eval harness with CI gates and model distillation"
 status: "anonymised"
 order: 6
+takeaway: "A replay-based harness re-runs recorded real sessions through deterministic checks and LLM judges, and gates every prompt or model change in CI. Distilled smaller models sit behind a router on the hottest paths for latency and cost."
 ---
 
 ## The operational problem

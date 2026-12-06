@@ -6,6 +6,7 @@ stack: ["Python", "PyTorch", "Postgres", "Claude", "FastAPI"]
 pattern: "Deterministic calculation core with LLM drafting"
 status: "anonymised"
 order: 4
+takeaway: "All sizing and tariff arithmetic lives in a deterministic rules engine the LLM never touches; the model only drafts the narrative from computed numbers. A person approves every proposal before it is sent."
 ---
 
 ## The operational problem

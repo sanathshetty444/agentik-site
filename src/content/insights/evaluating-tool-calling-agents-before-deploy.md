@@ -6,6 +6,7 @@ readMinutes: 4
 tags: ["Agents", "Evaluation"]
 service: "product-engineering"
 work: "agentic-trace-replayer"
+takeaway: "Agents must be evaluated at the trajectory level, with recorded tool stubs and deterministic replay, not by eyeballing final answers. Assertions on tool arguments and ordering belong in CI before any deploy."
 ---
 
 A chatbot has one output to check. A tool-calling agent has a sequence: which tools it called, in what order, with what arguments, what it did with the results, and whether it stopped. The final message can look correct while the agent cancelled the wrong order on the way there. Evaluating only the last message is how these bugs reach production.

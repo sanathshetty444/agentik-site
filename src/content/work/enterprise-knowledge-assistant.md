@@ -6,6 +6,7 @@ stack: ["Python", "Postgres + pgvector", "BM25", "Cross-encoder reranker", "Fast
 pattern: "ACL-filtered hybrid RAG with reranking"
 status: "internal"
 order: 9
+takeaway: "Access control is enforced as a pre-filter at retrieval time, never after generation, so restricted documents cannot leak into answers. Structure-aware chunking, hybrid BM25 plus dense retrieval and cross-encoder reranking keep answers grounded and cited."
 ---
 
 ## The operational problem

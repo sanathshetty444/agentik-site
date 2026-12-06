@@ -6,6 +6,7 @@ readMinutes: 6
 tags: ["Platform", "Architecture"]
 service: "platform-engineering"
 work: "llm-feature-evaluation-harness"
+takeaway: "An LLM call is a slow, expensive, non-deterministic dependency, so most of an AI feature's engineering cost lands on the platform: queues, timeouts, fallbacks, cost ceilings and traces that join model calls to business transactions. Someone must own that boundary."
 ---
 
 The prompt is the cheap part. The demo takes a week; the next six months go to the platform: timeouts, queues, cost controls, tracing, and the question of who gets paged when the model vendor has a bad afternoon. An LLM call is a dependency with three properties your platform was never designed around. It is slow, measured in seconds. It is expensive, metered per token. And it is non-deterministic, so the same input does not reliably produce the same output. Each one breaks an assumption somewhere in your request path.

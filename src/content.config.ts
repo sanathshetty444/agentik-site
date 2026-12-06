@@ -11,6 +11,7 @@ const work = defineCollection({
     pattern: z.string(),
     status: z.enum(["internal", "client", "anonymised"]),
     order: z.number(),
+    takeaway: z.string().optional(),
   }),
 });
 
@@ -24,6 +25,7 @@ const insights = defineCollection({
     tags: z.array(z.string()).min(1).max(2),
     service: z.enum(["product-engineering", "workflow-automation", "ai-infrastructure", "platform-engineering"]),
     work: z.string(),
+    takeaway: z.string().optional(),
   }),
 });
 

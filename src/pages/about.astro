@@ -22,10 +22,10 @@ const jsonLd = [
     { "@type": "ListItem", position: 1, name: "Home", item: site.url + "/" },
     { "@type": "ListItem", position: 2, name: "About", item: site.url + "/about" },
   ] },
-  { "@context": "https://schema.org", "@type": "Person", name: site.founder, jobTitle: "Founder and AI systems engineer", worksFor: { "@type": "Organization", name: "Agentik", url: site.url }, url: site.linkedinUrl },
+  { "@context": "https://schema.org", "@type": "Person", "@id": `${site.url}/#founder`, name: site.founder, jobTitle: "Founder & Principal AI Systems Engineer", worksFor: { "@type": "Organization", "@id": `${site.url}/#organization`, name: "Agentik", url: site.url }, url: `${site.url}/about/`, sameAs: [site.linkedinUrl, site.githubUrl], knowsAbout: ["Retrieval-Augmented Generation", "AI Agent Architecture", "LLM Evaluation and Observability", "Intelligent Workflow Automation", "Multi-Model Orchestration", "Distributed Backend Engineering"] },
 ];
 ---
-<Base title="About Agentik — founder-led AI engineering" description="Agentik is led by Sanath Shetty, an AI systems engineer focused on reliable production software over brittle demos. Principles, method and toolchain." path="/about" ogSlug="about" jsonLd={jsonLd}>
+<Base title="About Agentik — Sanath Shetty, AI Systems Studio" description="Agentik is led by Sanath Shetty, an AI systems engineer focused on reliable production software over brittle demos. Principles, method and toolchain." path="/about" ogSlug="about" jsonLd={jsonLd}>
   <section class="section divider-b">
     <div class="container about-grid">
       <div class="section-head">

@@ -6,6 +6,7 @@ stack: ["TypeScript", "Node.js", "Postgres + pgvector", "Server-sent events", "M
 pattern: "Planner, grounded drafter, verifier, human gate"
 status: "internal"
 order: 8
+takeaway: "A planner assigns sources per section, a drafter streams across models, and a verifier links every sentence to a citation span before a human editorial gate. Unsupported claims trigger a redraft, not a publish."
 ---
 
 ## The operational problem

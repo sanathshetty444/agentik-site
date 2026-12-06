@@ -6,6 +6,7 @@ readMinutes: 7
 tags: ["Automation", "Human-in-the-loop"]
 service: "workflow-automation"
 work: "fintech-document-extraction-audit-trail"
+takeaway: "Full automation is a decision about the cost and reversibility of a wrong action, not about model accuracy. Confidence thresholds set from labelled samples, review queues and corrections used as evaluation data let automation earn autonomy per category."
 ---
 
 Teams ask us whether a model is accurate enough to automate a workflow. That is the wrong question. The right one is what happens when it is wrong, and whether anyone can undo it. Accuracy sets the review workload; the cost of a wrong action sets whether a human is in the loop at all.

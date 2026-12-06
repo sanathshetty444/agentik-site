@@ -6,6 +6,7 @@ stack: ["Python", "Postgres", "pgvector", "Fine-tuned classifiers", "Claude"]
 pattern: "LLM plus fine-tuned classifiers for catalogue data quality"
 status: "anonymised"
 order: 3
+takeaway: "Search and recommendations failed because catalogue attributes were inconsistent, not because the models were weak. LLM normalisation for the long tail, fine-tuned classifiers for the hot paths and embedding-based dedupe fixed the data first."
 ---
 
 ## The operational problem

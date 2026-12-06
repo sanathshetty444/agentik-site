@@ -6,6 +6,7 @@ readMinutes: 4
 tags: ["Retrieval", "Evaluation"]
 service: "ai-infrastructure"
 work: "enterprise-knowledge-assistant"
+takeaway: "RAG demos succeed on small, clean corpora and fail in production on stale documents, permissions, tables and duplicates. Fixing it means measuring retrieval, going hybrid, reranking and running faithfulness evaluation on every release."
 ---
 
 The demo works. Twenty curated PDFs, a vector store, a prompt that says "answer from the context", and the answers look right. Then the corpus becomes the real one: eleven thousand documents, four years of revisions, half of them restricted, a third of them mostly tables. The same pipeline starts answering confidently from the wrong year, from a document the user is not allowed to see, or from the middle of a table it cannot read.

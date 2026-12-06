@@ -33,6 +33,20 @@ const required = [
 ];
 const routeRows = required.map((r) => { const ok = existsSync(join(DIST, r)); if (!ok) fail(`missing ${r}`); return { route: r, status: ok ? "ok" : "MISSING" }; });
 if (readFileSync(join(DIST, "CNAME"), "utf8").trim() !== "agentik.co.in") fail("CNAME must be exactly agentik.co.in");
+for (const t of ["llms.txt", "llms-full.txt"]) {
+  const p = join(DIST, t);
+  if (!existsSync(p)) { fail(`missing ${t}`); continue; }
+  const s = readFileSync(p, "utf8");
+  if (!s.startsWith("# Agentik")) fail(`${t}: must start with an H1`);
+  if (s.length < 1500) fail(`${t}: suspiciously short (${s.length} chars)`);
+  for (const w of FORBIDDEN) if (new RegExp(`(^|[^a-z0-9])${w}([^a-z0-9]|$)`, "i").test(s)) fail(`${t}: forbidden word "${w}"`);
+  routeRows.push({ route: t, status: "ok" });
+}
+const robots = readFileSync(join(DIST, "robots.txt"), "utf8");
+for (const ua of ["Googlebot", "Bingbot", "OAI-SearchBot", "ChatGPT-User", "Claude-SearchBot", "Claude-User", "PerplexityBot", "Perplexity-User", "DuckAssistBot", "Applebot"]) {
+  if (!new RegExp(`User-agent: ${ua}\\s*\\nAllow: /`).test(robots)) fail(`robots.txt: ${ua} not explicitly allowed`);
+}
+if (!/Sitemap: https:\/\/agentik\.co\.in\/sitemap-index\.xml/.test(robots)) fail("robots.txt: sitemap line missing");
 
 // 2. Copy guardrails, 3. SEO
 const text = (h) => h.replace(/<script[\s\S]*?<\/script>/gi, " ").replace(/<style[\s\S]*?<\/style>/gi, " ").replace(/<[^>]+>/g, " ").replace(/&[a-z]+;/g, " ");
@@ -56,6 +70,13 @@ for (const f of html) {
   if (!desc) fail(`${rel}: missing meta description`);
   if (desc.length > 155) fail(`${rel}: description ${desc.length} chars`);
   if (!/<link rel="canonical"/.test(src)) fail(`${rel}: missing canonical`);
+  // Structured data must parse and declare a type.
+  for (const m of src.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)) {
+    try {
+      const o = JSON.parse(m[1]);
+      if (!o["@type"] || !o["@context"]) fail(`${rel}: JSON-LD block missing @type or @context`);
+    } catch (e) { fail(`${rel}: invalid JSON-LD (${e.message})`); }
+  }
 
   // 5. Accessibility structure
   if (!/class="skip"/.test(src)) fail(`${rel}: no skip link`);

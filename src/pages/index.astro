@@ -10,31 +10,54 @@ import Engagements from "../sections/Engagements.astro";
 import InsightsPreview from "../sections/InsightsPreview.astro";
 import CTABand from "../components/CTABand.astro";
 
+const founder = {
+  "@type": "Person",
+  "@id": `${site.url}/#founder`,
+  name: site.founder,
+  jobTitle: "Founder & Principal AI Systems Engineer",
+  url: `${site.url}/about/`,
+  worksFor: { "@id": `${site.url}/#organization` },
+  sameAs: [site.linkedinUrl, site.githubUrl],
+};
+const knowsAbout = ["Retrieval-Augmented Generation", "AI Agent Architecture", "LLM Evaluation and Observability", "Intelligent Workflow Automation", "Multi-Model Orchestration", "Distributed Backend Engineering"];
+const address = { "@type": "PostalAddress", addressLocality: "Mumbai", addressRegion: "Maharashtra", addressCountry: "IN" };
 const jsonLd = [
   {
     "@context": "https://schema.org",
     "@type": "Organization",
+    "@id": `${site.url}/#organization`,
     name: "Agentik",
+    legalName: "Agentik",
+    alternateName: "Agentik AI Engineering Studio",
     url: site.url,
     logo: `${site.url}/og/default.png`,
     email: site.email,
-    founder: { "@type": "Person", name: site.founder },
-    address: { "@type": "PostalAddress", addressCountry: "IN" },
+    founder,
+    address,
+    areaServed: "Worldwide",
+    knowsAbout,
     sameAs: [site.linkedinUrl, site.githubUrl],
   },
   {
     "@context": "https://schema.org",
     "@type": "ProfessionalService",
-    name: "Agentik — AI engineering studio",
+    "@id": `${site.url}/#service`,
+    name: "Agentik — AI, RAG and agent engineering studio",
+    alternateName: "Agentik AI Engineering Studio",
     url: site.url,
     description: site.description,
+    parentOrganization: { "@id": `${site.url}/#organization` },
+    founder: { "@id": `${site.url}/#founder` },
+    address,
     areaServed: "Worldwide",
-    founder: { "@type": "Person", name: site.founder },
+    knowsAbout,
     serviceType: ["AI product engineering", "Intelligent workflow automation", "AI infrastructure and knowledge systems", "Product and platform engineering"],
+    email: site.email,
   },
+  { "@context": "https://schema.org", ...founder },
 ];
 ---
-<Base title="Agentik — AI engineering studio" description="Founder-led AI engineering studio in India. We build LLM products, automate workflows and ship production RAG and agent systems for ambitious teams." path="/" ogSlug="default" jsonLd={jsonLd}>
+<Base title="Agentik — AI, RAG & Agent Engineering Studio" description="Founder-led AI engineering studio in India. We build LLM products, automate workflows and ship production RAG and agent systems for ambitious teams." path="/" ogSlug="default" jsonLd={jsonLd}>
   <Hero />
   <ServicesOverview />
   <Process />
