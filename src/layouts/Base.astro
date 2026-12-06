@@ -18,7 +18,8 @@ interface Props {
   bodyClass?: string;
 }
 const { title, description, path = "/", ogSlug = "default", jsonLd, stickyBar = true, bodyClass = "" } = Astro.props;
-const canonical = site.url + (path === "/" ? "/" : path.replace(/\/+$/, ""));
+// GitHub Pages serves directories with a trailing slash, so canonicals match that form.
+const canonical = site.url + (path === "/" ? "/" : path.replace(/\/+$/, "") + "/");
 const og = new URL(`/og/${ogSlug}.png`, site.url).href;
 const ld = jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : [];
 const gaId = import.meta.env.PUBLIC_GA_ID ?? "";
