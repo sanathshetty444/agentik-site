@@ -6,12 +6,12 @@ const TIMELINES = ["This month", "This quarter", "Exploring"];
 
 declare global { interface Window { trackAgentik?: (e: string, p?: Record<string, string | number | boolean>) => void; turnstile?: { render: (el: HTMLElement, o: Record<string, unknown>) => string; getResponse: (id?: string) => string | undefined; reset: (id?: string) => void } } }
 
-export default function ContactForm({ bookingUrl, email, accessKey }: { bookingUrl: string; email: string; accessKey?: string }) {
-  // Web3Forms access keys are public by design; the env var overrides the site.json default.
+export default function ContactForm({ bookingUrl, email, accessKey, turnstileSiteKey }: { bookingUrl: string; email: string; accessKey?: string; turnstileSiteKey?: string }) {
+  // Web3Forms access keys and Turnstile site keys are public by design; env vars override the site.json defaults.
   const key = (import.meta.env.PUBLIC_WEB3FORMS_KEY as string | undefined) || accessKey;
   // Sheet/CRM sync is configured server-side in the Web3Forms dashboard (Google Sheets integration),
   // so no writable webhook URL is shipped to the browser.
-  const tsKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY as string | undefined;
+  const tsKey = (import.meta.env.PUBLIC_TURNSTILE_SITE_KEY as string | undefined) || turnstileSiteKey;
 
   const [status, setStatus] = useState<Status>("idle");
   const [errors, setErrors] = useState<Record<string, string>>({});
