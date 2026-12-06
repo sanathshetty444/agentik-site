@@ -1,0 +1,27 @@
+{
+  "name": "agentik-site",
+  "type": "module",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "dev": "astro dev",
+    "build": "node scripts/og.mjs && astro build",
+    "preview": "astro preview",
+    "verify": "node scripts/verify.mjs",
+    "fonts": "node scripts/fonts.mjs",
+    "postinstall": "node scripts/fonts.mjs"
+  },
+  "dependencies": {
+    "@astrojs/preact": "^6.1.6",
+    "@astrojs/sitemap": "^3.7.6",
+    "astro": "^5.18.2",
+    "preact": "^11.2.0"
+  },
+  "devDependencies": {
+    "@astrojs/check": "^0.9.12",
+    "@fontsource-variable/geist": "^5.3.0",
+    "@fontsource-variable/geist-mono": "^5.3.0",
+    "@resvg/resvg-js": "^2.6.2",
+    "typescript": "^5.9.3"
+  }
+}

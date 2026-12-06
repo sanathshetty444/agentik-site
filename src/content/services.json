@@ -1,0 +1,82 @@
+[
+  {
+    "id": "product-engineering",
+    "index": "01",
+    "name": "AI product engineering",
+    "outcome": "Ship the AI feature your roadmap depends on, built so it survives real users, real data and real cost limits.",
+    "capabilities": ["LLM applications", "Copilots and agents", "Multi-model orchestration"],
+    "problems": [
+      "You have a product and a clear AI feature in mind, but no one on the team has shipped LLM software to production.",
+      "A prototype works in a notebook and falls apart on edge cases, latency or cost once customers touch it.",
+      "You need an AI SaaS MVP in weeks, with an architecture a future hire can take over."
+    ],
+    "deliverables": [
+      "Production LLM application or copilot with streaming, retries, fallbacks and cost ceilings",
+      "Multi-agent or multi-model orchestration layer with tracing on every step",
+      "Evaluation suite and regression harness wired into CI",
+      "Clean repository, infrastructure as code and a handover document"
+    ],
+    "stack": ["TypeScript or Python", "Claude, GPT and open-weight models", "Postgres and pgvector", "OpenTelemetry", "Vercel, AWS or GCP"],
+    "engagementShape": "Project build, 4 to 12 weeks, or fractional engineering when the feature keeps evolving."
+  },
+  {
+    "id": "workflow-automation",
+    "index": "02",
+    "name": "Intelligent workflow automation",
+    "outcome": "Remove the manual work in document, email and support queues without removing the human judgement that matters.",
+    "capabilities": ["Document processing", "Support and email automation", "Human-in-the-loop"],
+    "problems": [
+      "Operations staff spend their day reading PDFs, re-keying data into a CRM or triaging a shared inbox.",
+      "Rule-based automation breaks on every new document layout or customer phrasing.",
+      "You want automation, but a wrong action taken silently is worse than a slow one taken correctly."
+    ],
+    "deliverables": [
+      "Document and email extraction pipeline with structured output and confidence scores",
+      "Routing, classification and drafting for support and sales queues",
+      "CRM and ERP integrations with idempotent writes and audit logs",
+      "Review queues where people approve, correct or override before anything is committed"
+    ],
+    "stack": ["Python or TypeScript", "Structured output and tool calling", "Queues and workers", "HubSpot, Salesforce, Zoho and custom APIs", "Postgres"],
+    "engagementShape": "Project build for the first workflow, then a retained cadence to extend coverage."
+  },
+  {
+    "id": "ai-infrastructure",
+    "index": "03",
+    "name": "AI infrastructure and knowledge systems",
+    "outcome": "Give your product and your people reliable answers from your own knowledge, with retrieval you can measure and trust.",
+    "capabilities": ["RAG architecture", "LLM evaluation", "AI observability"],
+    "problems": [
+      "Your knowledge assistant answers confidently and wrongly, and nobody can say why.",
+      "Search across internal documents ignores permissions, tables and the newest versions.",
+      "Model costs and latency are rising and there is no per-feature view of either."
+    ],
+    "deliverables": [
+      "Hybrid retrieval pipeline with structure-aware chunking, reranking and access control",
+      "Enterprise knowledge assistant with citations and grounded answers",
+      "Evaluation datasets, faithfulness and relevance scoring, regression gates",
+      "Tracing, cost attribution and dashboards across every model call"
+    ],
+    "stack": ["Postgres, pgvector or a managed vector store", "BM25 and dense embeddings", "Cross-encoder rerankers", "OpenTelemetry and Langfuse-style tracing", "Model routing and caching"],
+    "engagementShape": "Architecture advisory to diagnose, then a project build to fix and instrument."
+  },
+  {
+    "id": "platform-engineering",
+    "index": "04",
+    "name": "Product and platform engineering",
+    "outcome": "The backend, APIs and cloud foundation that an intelligent product needs to stay fast, cheap and maintainable.",
+    "capabilities": ["SaaS backends", "API and distributed systems", "Cloud and performance"],
+    "problems": [
+      "The product grew faster than its architecture and every release now carries risk.",
+      "Latency, reliability or cloud spend is blocking the next stage of growth.",
+      "You need senior engineering judgement on a platform decision before committing a team to it."
+    ],
+    "deliverables": [
+      "SaaS backend and API design with clear service boundaries",
+      "Distributed systems work: queues, workers, event sourcing, idempotency",
+      "Cloud infrastructure as code with observability and cost controls",
+      "Performance engineering: profiling, caching, database and query design"
+    ],
+    "stack": ["TypeScript and Node, or Python", "Postgres, Redis, Kafka or SQS", "AWS, GCP or Vercel", "Terraform or Pulumi", "OpenTelemetry"],
+    "engagementShape": "Architecture advisory or fractional engineering alongside your existing team."
+  }
+]

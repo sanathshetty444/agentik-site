@@ -1,0 +1,20 @@
+---
+import { getCollection } from "astro:content";
+import SectionLabel from "../components/ui/SectionLabel.astro";
+import ProcessStepper from "../components/ProcessStepper";
+interface Props { index?: string; idPrefix?: string }
+const { index = "03", idPrefix = "ps" } = Astro.props;
+const stages = (await getCollection("process")).sort((a, b) => a.data.index.localeCompare(b.data.index)).map((s) => s.data);
+---
+<section id="process" class="section divider" aria-labelledby={`${idPrefix}-heading`}>
+  <div class="container">
+    <div class="section-head">
+      <SectionLabel index={index} label="Method" />
+      <h2 id={`${idPrefix}-heading`} class="h2 reveal">A delivery method you can audit, stage by stage</h2>
+      <p class="lead reveal">Five stages, each with a written exit gate. You see working software every week and can stop at any gate with something useful in hand.</p>
+    </div>
+    <div class="reveal">
+      <ProcessStepper client:visible stages={stages} idPrefix={idPrefix} />
+    </div>
+  </div>
+</section>

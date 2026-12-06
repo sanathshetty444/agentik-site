@@ -1,0 +1,125 @@
+---
+/* Architectural blueprints per case study. Compact 280x120 on cards; detailed on the case study page.
+   Monochrome at rest; the primary path turns cyan when the parent .cs-card is hovered or focused. */
+interface Props { id: "agentic-trace-replayer" | "ai-authoring-agent" | "enterprise-knowledge-assistant"; detailed?: boolean; class?: string }
+const { id, detailed = false, class: cls = "" } = Astro.props;
+const titles: Record<Props["id"], string> = {
+  "agentic-trace-replayer": "Event-sourced trace timeline with a forked replay branch, mocked tool stub and assertion gate",
+  "ai-authoring-agent": "Source corpus to planner, grounded drafter, citation verifier and a human approval gate",
+  "enterprise-knowledge-assistant": "ACL-tagged documents through a chunker, hybrid index, cross-encoder reranker and grounded answer",
+};
+---
+{!detailed && id === "agentic-trace-replayer" && (
+  <svg class:list={["glyph", cls]} viewBox="0 0 280 120" role="img" aria-label={titles[id]}>
+    <path class="path" d="M20 40 H260" />
+    <path class="path" d="M130 40 V84 H250" />
+    <g class="nodes">
+      {[20, 75, 130, 185, 240].map((x) => <circle cx={x} cy="40" r="6" class="node" />)}
+      <circle cx="130" cy="40" r="10" class="ring" />
+      <rect x="176" y="75" width="18" height="18" class="node dashed" />
+      <path d="M240 74 l10 10 l-10 10 l-10 -10 z" class="node" />
+    </g>
+    <g class="lbls">
+      <text x="20" y="22">t0</text><text x="75" y="22">t1</text><text x="130" y="22">snapshot</text><text x="185" y="22">t3</text><text x="240" y="22">t4</text>
+      <text x="185" y="108" text-anchor="middle">stub</text><text x="240" y="108" text-anchor="middle">assert</text>
+      <text x="140" y="70">replay →</text>
+    </g>
+  </svg>
+)}
+{!detailed && id === "ai-authoring-agent" && (
+  <svg class:list={["glyph", cls]} viewBox="0 0 280 120" role="img" aria-label={titles[id]}>
+    <path class="path" d="M54 60 H70 M110 60 H126 M166 60 H182 M222 60 H238" />
+    <g class="nodes">
+      <rect x="14" y="44" width="40" height="32" class="node" /><path d="M20 52 h28 M20 60 h28 M20 68 h18" class="lines" />
+      <rect x="70" y="44" width="40" height="32" class="node" />
+      <rect x="126" y="44" width="40" height="32" class="node" />
+      <rect x="182" y="44" width="40" height="32" class="node" />
+      <path d="M252 46 l14 14 l-14 14 l-14 -14 z" class="node accent-node" />
+    </g>
+    <g class="lbls">
+      <text x="34" y="92" text-anchor="middle">corpus</text><text x="90" y="92" text-anchor="middle">planner</text><text x="146" y="92" text-anchor="middle">drafter</text><text x="202" y="92" text-anchor="middle">verifier</text><text x="252" y="92" text-anchor="middle">human</text>
+      <text x="90" y="34" text-anchor="middle">outline</text><text x="146" y="34" text-anchor="middle">stream</text><text x="202" y="34" text-anchor="middle">claim→src</text>
+    </g>
+  </svg>
+)}
+{!detailed && id === "enterprise-knowledge-assistant" && (
+  <svg class:list={["glyph", cls]} viewBox="0 0 280 120" role="img" aria-label={titles[id]}>
+    <path class="path" d="M52 60 H68 M108 60 H124 M164 60 H180 M220 60 H236" />
+    <g class="nodes">
+      <rect x="14" y="40" width="22" height="28" class="node" /><rect x="22" y="48" width="22" height="28" class="node" /><rect x="30" y="56" width="22" height="28" class="node" />
+      <rect x="68" y="44" width="40" height="32" class="node" /><path d="M78 60 h20 M88 50 v20" class="lines" />
+      <rect x="124" y="40" width="40" height="18" class="node" /><rect x="124" y="62" width="40" height="18" class="node" />
+      <rect x="180" y="44" width="40" height="32" class="node" /><path d="M186 70 l8 -14 l8 10 l8 -18" class="lines" />
+      <rect x="236" y="44" width="30" height="32" class="node accent-node" /><path d="M242 54 h18 M242 62 h18 M242 70 h10" class="lines" />
+    </g>
+    <g class="lbls">
+      <text x="33" y="30" text-anchor="middle">acl:docs</text><text x="88" y="92" text-anchor="middle">chunker</text><text x="144" y="34" text-anchor="middle">bm25</text><text x="144" y="94" text-anchor="middle">vector</text><text x="200" y="92" text-anchor="middle">rerank</text><text x="251" y="92" text-anchor="middle">answer</text>
+    </g>
+  </svg>
+)}
+
+{detailed && id === "agentic-trace-replayer" && (
+  <svg class:list={["glyph", "detailed", cls]} viewBox="0 0 720 260" role="img" aria-label={titles[id]}>
+    <rect x="12" y="12" width="696" height="236" class="frame" />
+    <text x="24" y="34" class="title">RECORDED RUN · event-sourced spans</text>
+    <path class="path" d="M60 80 H660" />
+    {[60, 180, 300, 420, 540, 660].map((x, i) => (<g><circle cx={x} cy="80" r="7" class="node" /><text x={x} y="62" text-anchor="middle">{["prompt", "retrieve", "llm_call", "tool_call", "llm_call", "answer"][i]}</text></g>))}
+    <circle cx="300" cy="80" r="12" class="ring" />
+    <text x="300" y="112" text-anchor="middle" class="muted-lbl">snapshot @t2</text>
+    <text x="24" y="160" class="title">REPLAY FROM SNAPSHOT · deterministic</text>
+    <path class="path" d="M300 92 V200 H420" />
+    <path class="path" d="M420 200 H660" />
+    <rect x="408" y="188" width="24" height="24" class="node dashed" /><text x="420" y="232" text-anchor="middle">stubbed tool</text>
+    <circle cx="540" cy="200" r="7" class="node" /><text x="540" y="232" text-anchor="middle">llm_call (seeded)</text>
+    <path d="M660 186 l14 14 l-14 14 l-14 -14 z" class="node accent-node" /><text x="660" y="232" text-anchor="middle">assertion gate</text>
+    <text x="320" y="192" class="muted-lbl">forked branch</text>
+  </svg>
+)}
+{detailed && id === "ai-authoring-agent" && (
+  <svg class:list={["glyph", "detailed", cls]} viewBox="0 0 720 260" role="img" aria-label={titles[id]}>
+    <rect x="12" y="12" width="696" height="236" class="frame" />
+    <text x="24" y="34" class="title">GROUNDED AUTHORING PIPELINE</text>
+    <path class="path" d="M120 120 H160 M260 120 H300 M400 120 H440 M540 120 H580" />
+    <rect x="30" y="92" width="90" height="56" class="node" /><path d="M42 108 h66 M42 120 h66 M42 132 h40" class="lines" /><text x="75" y="170" text-anchor="middle">source corpus</text>
+    <rect x="160" y="92" width="100" height="56" class="node" /><text x="210" y="124" text-anchor="middle" class="in">planner</text><text x="210" y="170" text-anchor="middle">outline + sources</text>
+    <rect x="300" y="92" width="100" height="56" class="node" /><text x="350" y="124" text-anchor="middle" class="in">drafter</text><text x="350" y="170" text-anchor="middle">multi-model stream</text>
+    <rect x="440" y="92" width="100" height="56" class="node" /><text x="490" y="124" text-anchor="middle" class="in">verifier</text><text x="490" y="170" text-anchor="middle">claim → citation span</text>
+    <path d="M630 92 l28 28 l-28 28 l-28 -28 z" class="node accent-node" /><text x="630" y="170" text-anchor="middle">human approval</text>
+    <path class="path dashed" d="M490 148 V210 H350 V148" /><text x="420" y="226" text-anchor="middle" class="muted-lbl">unsupported claim → redraft section</text>
+  </svg>
+)}
+{detailed && id === "enterprise-knowledge-assistant" && (
+  <svg class:list={["glyph", "detailed", cls]} viewBox="0 0 720 260" role="img" aria-label={titles[id]}>
+    <rect x="12" y="12" width="696" height="236" class="frame" />
+    <text x="24" y="34" class="title">RETRIEVAL PATH · acl pre-filter → hybrid → rerank</text>
+    <path class="path" d="M110 120 H150 M250 120 H290 M390 100 H430 M390 140 H430 M530 120 H570" />
+    <rect x="30" y="86" width="50" height="60" class="node" /><rect x="45" y="98" width="50" height="60" class="node" /><rect x="60" y="110" width="50" height="60" class="node" /><text x="70" y="190" text-anchor="middle">docs + acl tags</text>
+    <rect x="150" y="92" width="100" height="56" class="node" /><text x="200" y="124" text-anchor="middle" class="in">chunker</text><text x="200" y="170" text-anchor="middle">tables kept intact</text>
+    <rect x="290" y="78" width="100" height="36" class="node" /><text x="340" y="101" text-anchor="middle" class="in">bm25</text>
+    <rect x="290" y="126" width="100" height="36" class="node" /><text x="340" y="149" text-anchor="middle" class="in">dense index</text>
+    <text x="340" y="182" text-anchor="middle">hybrid · filtered by acl</text>
+    <rect x="430" y="92" width="100" height="56" class="node" /><path d="M445 134 l14 -22 l14 14 l14 -26 l14 18" class="lines" /><text x="480" y="170" text-anchor="middle">cross-encoder rerank</text>
+    <rect x="570" y="92" width="110" height="56" class="node accent-node" /><path d="M584 108 h80 M584 120 h80 M584 132 h48" class="lines" /><text x="625" y="170" text-anchor="middle">grounded answer + cites</text>
+    <path class="path dashed" d="M625 148 V214 H340 V162" /><text x="480" y="230" text-anchor="middle" class="muted-lbl">faithfulness + relevance eval on every release</text>
+  </svg>
+)}
+
+<style>
+  .glyph { width: 100%; height: auto; font-family: var(--font-mono); font-size: 9px; }
+  .glyph.detailed { font-size: 11px; }
+  .glyph text { fill: var(--text-faint); letter-spacing: 0.04em; }
+  .glyph .title { fill: var(--text-faint); font-size: 10px; letter-spacing: 0.1em; }
+  .glyph .in { fill: var(--text-muted); }
+  .glyph .muted-lbl { fill: var(--text-faint); }
+  .frame { fill: none; stroke: var(--border); stroke-width: 1; }
+  .path { fill: none; stroke: var(--border-strong); stroke-width: 1.5; transition: stroke var(--dur-base) var(--ease-out); }
+  .path.dashed { stroke-dasharray: 3 4; stroke-width: 1; }
+  .node { fill: var(--surface-1); stroke: var(--border-strong); stroke-width: 1.5; transition: stroke var(--dur-base) var(--ease-out); }
+  .node.dashed { stroke-dasharray: 3 3; }
+  .ring { fill: none; stroke: var(--border-strong); stroke-width: 1; stroke-dasharray: 2 3; }
+  .lines { fill: none; stroke: var(--text-faint); stroke-width: 1; transition: stroke var(--dur-base) var(--ease-out); }
+  :global(.cs-card:hover) .path, :global(.cs-card:focus-within) .path, :global(.glyph-live) .path { stroke: var(--cyan); }
+  :global(.cs-card:hover) .node, :global(.cs-card:focus-within) .node, :global(.glyph-live) .node { stroke: var(--text); }
+  :global(.cs-card:hover) .accent-node, :global(.cs-card:focus-within) .accent-node, :global(.glyph-live) .accent-node { stroke: var(--cyan); }
+  :global(.cs-card:hover) .lines, :global(.cs-card:focus-within) .lines, :global(.glyph-live) .lines { stroke: var(--text-muted); }
+</style>

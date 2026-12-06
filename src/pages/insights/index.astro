@@ -1,0 +1,27 @@
+---
+import { getCollection } from "astro:content";
+import Base from "../../layouts/Base.astro";
+import site from "../../content/site.json";
+import SectionLabel from "../../components/ui/SectionLabel.astro";
+import PostListItem from "../../components/PostListItem.astro";
+import CTABand from "../../components/CTABand.astro";
+const posts = (await getCollection("insights")).sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
+const jsonLd = { "@context": "https://schema.org", "@type": "BreadcrumbList", itemListElement: [
+  { "@type": "ListItem", position: 1, name: "Home", item: site.url + "/" },
+  { "@type": "ListItem", position: 2, name: "Insights", item: site.url + "/insights" },
+] };
+---
+<Base title="Insights — Agentik engineering notes" description="Technical writing on RAG, agent evaluation, model routing and the engineering it takes to run AI in production." path="/insights" ogSlug="insights" jsonLd={jsonLd}>
+  <section class="section divider-b">
+    <div class="container">
+      <div class="section-head">
+        <SectionLabel index="Insights" label="Technical writing" />
+        <h1 class="h1 reveal">Notes from production AI systems</h1>
+        <p class="lead reveal">Opinionated, specific and written for people who have to make these systems work. New essays every few weeks.</p>
+      </div>
+      <div class="post-list">{posts.map((p) => <PostListItem entry={p} />)}</div>
+    </div>
+  </section>
+  <CTABand index="02" location="insights_cta" />
+</Base>
+<style>.post-list { border-top: 1px solid var(--border); }</style>

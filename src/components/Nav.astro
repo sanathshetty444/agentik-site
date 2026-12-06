@@ -1,0 +1,43 @@
+---
+import MobileDrawer from "./MobileDrawer";
+const links = [
+  { href: "/services", label: "Services" },
+  { href: "/work", label: "Work" },
+  { href: "/about", label: "About" },
+  { href: "/insights", label: "Insights" },
+];
+const current = Astro.url.pathname;
+const isActive = (href: string) => current === href || current.startsWith(href + "/");
+---
+<header id="site-nav" class="nav">
+  <div class="container nav-inner">
+    <a href="/" class="wordmark" aria-label="Agentik home">AGENTIK</a>
+    <nav aria-label="Primary" class="nav-links only-desktop">
+      {links.map((l) => (
+        <a href={l.href} class:list={["nav-link", { active: isActive(l.href) }]} aria-current={isActive(l.href) ? "page" : undefined}>{l.label}</a>
+      ))}
+      <a href="/contact" class="btn btn-secondary nav-cta" data-track="cta_click" data-location="nav">Contact</a>
+    </nav>
+    <div class="only-mobile">
+      <MobileDrawer client:idle links={[...links, { href: "/contact", label: "Contact" }]} current={current} />
+    </div>
+  </div>
+</header>
+
+<style>
+  .nav {
+    position: sticky; top: 0; z-index: 50; height: 64px;
+    background: transparent; border-bottom: 1px solid transparent;
+    transition: background var(--dur-base) var(--ease-out), border-color var(--dur-base) var(--ease-out);
+  }
+  .nav.scrolled { background: rgba(16, 18, 23, 0.92); border-bottom-color: var(--border); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); }
+  .nav-inner { display: flex; align-items: center; justify-content: space-between; height: 100%; }
+  .wordmark { font-family: var(--font-mono); font-weight: 600; letter-spacing: 0.18em; font-size: 0.9375rem; color: var(--text); }
+  .nav-links { display: flex; align-items: center; gap: var(--s-6); }
+  .nav-link { position: relative; color: var(--text-muted); font-size: 0.9375rem; padding-block: 4px; transition: color var(--dur-fast) var(--ease-out); }
+  .nav-link::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 1px; background: var(--text); transform: scaleX(0); transform-origin: left; transition: transform var(--dur-base) var(--ease-out); }
+  .nav-link:hover { color: var(--text); }
+  .nav-link:hover::after, .nav-link.active::after { transform: scaleX(1); }
+  .nav-link.active { color: var(--text); }
+  .nav-cta { min-height: 36px; padding-inline: var(--s-4); font-size: 0.9375rem; }
+</style>

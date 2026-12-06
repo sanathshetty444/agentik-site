@@ -1,0 +1,78 @@
+---
+import Base from "../layouts/Base.astro";
+import site from "../content/site.json";
+import SectionLabel from "../components/ui/SectionLabel.astro";
+import ContactForm from "../components/ContactForm";
+const bookingUrl = import.meta.env.PUBLIC_CAL_URL || site.bookingUrl;
+const jsonLd = { "@context": "https://schema.org", "@type": "BreadcrumbList", itemListElement: [
+  { "@type": "ListItem", position: 1, name: "Home", item: site.url + "/" },
+  { "@type": "ListItem", position: 2, name: "Contact", item: site.url + "/contact" },
+] };
+const steps = [
+  { i: "01", t: "You write", d: "A few sentences about the product or workflow and what is not working. Plain language is fine." },
+  { i: "02", t: "Sanath replies within one working day", d: "With a straight answer: whether this is a fit, what we would need to learn, and a proposed first call." },
+  { i: "03", t: "A 30-minute discovery call", d: "We talk through the problem, the data and the constraints. You leave with a written recommendation either way." },
+];
+---
+<Base title="Discuss your project — Agentik" description="Tell us what you are building or fixing. You will hear from Sanath within one working day, or book a discovery call directly." path="/contact" ogSlug="contact" jsonLd={jsonLd} stickyBar={false}>
+  <section class="section" data-cta-zone>
+    <div class="container c-grid">
+      <div class="c-left">
+        <div class="section-head">
+          <SectionLabel index="Contact" label="Start a conversation" />
+          <h1 class="h1 reveal">Tell us what should be smarter</h1>
+          <p class="lead reveal">Founders, CTOs, product and operations leads: describe the problem in your own words. We will do the translation into architecture.</p>
+        </div>
+        <div class="stack-5 reveal">
+          <p class="label">What happens after you write</p>
+          <ol class="steps">
+            {steps.map((s) => (
+              <li class="step">
+                <span class="label">{s.i}</span>
+                <div class="stack-2">
+                  <p class="step-t">{s.t}</p>
+                  <p class="muted small">{s.d}</p>
+                </div>
+              </li>
+            ))}
+          </ol>
+        </div>
+        <div class="direct reveal">
+          <div class="stack-2">
+            <p class="label">Prefer email</p>
+            <a class="link mono" href={`mailto:${site.email}`}>{site.email}</a>
+          </div>
+          <div class="stack-2">
+            <p class="label">Prefer to book now</p>
+            <a class="link" href={bookingUrl} target="_blank" rel="noopener" data-track="booking_click" data-location="contact_page">Pick a discovery call slot ↗</a>
+          </div>
+        </div>
+      </div>
+      <div class="c-right reveal">
+        <div class="form-panel">
+          <div class="form-head">
+            <span class="mono faint">ENQUIRY // new</span>
+            <span class="mono faint">reply ≤ 1 working day</span>
+          </div>
+          <ContactForm client:visible bookingUrl={bookingUrl} email={site.email} />
+        </div>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .c-grid { display: grid; gap: var(--s-7); }
+  @media (min-width: 1024px) { .c-grid { grid-template-columns: 5fr 7fr; gap: var(--s-9); align-items: start; } }
+  .c-left { display: grid; gap: var(--s-7); }
+  .steps { list-style: none; display: grid; }
+  .step { display: grid; grid-template-columns: 40px 1fr; gap: var(--s-3); padding-block: var(--s-4); border-top: 1px solid var(--border); }
+  .step:last-child { border-bottom: 1px solid var(--border); }
+  .step-t { font-weight: 500; color: var(--text); }
+  .small { font-size: 0.9375rem; }
+  .direct { display: grid; gap: var(--s-5); }
+  @media (min-width: 640px) { .direct { grid-template-columns: 1fr 1fr; } }
+  .form-panel { border: 1px solid var(--border); background: var(--surface-1); border-radius: var(--radius-cell); padding: var(--s-5); position: relative; }
+  @media (min-width: 640px) { .form-panel { padding: var(--s-6); } }
+  .form-head { display: flex; justify-content: space-between; gap: var(--s-4); font-size: 11px; letter-spacing: 0.06em; padding-bottom: var(--s-4); margin-bottom: var(--s-5); border-bottom: 1px solid var(--border); }
+</style>

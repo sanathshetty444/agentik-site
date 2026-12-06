@@ -1,0 +1,19 @@
+---
+interface Props {
+  href: string;
+  variant?: "primary" | "secondary" | "ghost";
+  size?: "md" | "lg";
+  arrow?: boolean;
+  track?: string;
+  location?: string;
+  class?: string;
+  [key: string]: unknown;
+}
+const { href, variant = "primary", size = "md", arrow = variant === "primary", track, location, class: cls = "", ...rest } = Astro.props;
+---
+<a href={href} class:list={["btn", `btn-${variant}`, { "btn-lg": size === "lg" }, cls]} data-track={track} data-location={location} {...rest}>
+  <slot />
+  {arrow && (
+    <svg class="arrow" width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+  )}
+</a>

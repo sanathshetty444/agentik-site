@@ -1,0 +1,31 @@
+---
+import Base from "../layouts/Base.astro";
+import Button from "../components/ui/Button.astro";
+---
+<Base title="Route not found — Agentik" description="The page you asked for does not exist. Return to the Agentik homepage or start a conversation." path="/404" ogSlug="default" stickyBar={false}>
+  <section class="section nf blueprint">
+    <div class="container">
+      <div class="nf-panel frame">
+        <span class="xh"></span>
+        <div class="nf-head"><span>STATUS 404 // ROUTE_NOT_FOUND</span><span class="nf-miss">trace miss</span></div>
+        <div class="nf-body">
+          <p class="label">No span matched this route</p>
+          <h1 class="h1">This page does not exist</h1>
+          <p class="lead">The link may be old, or the address was mistyped. Both of these are recoverable.</p>
+          <div class="nf-actions">
+            <Button href="/" size="lg" arrow={false}>Go to the homepage</Button>
+            <Button href="/contact" variant="secondary" size="lg" arrow={false}>Discuss your project</Button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</Base>
+<style>
+  .nf { min-height: 70vh; display: grid; align-items: center; }
+  .nf-panel { border: 1px solid var(--border); background: var(--surface-1); max-width: 44rem; }
+  .nf-head { display: flex; justify-content: space-between; padding: var(--s-3) var(--s-5); border-bottom: 1px solid var(--border); font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.06em; color: var(--text-faint); }
+  .nf-miss { color: var(--error); }
+  .nf-body { display: grid; gap: var(--s-4); padding: var(--s-6); }
+  .nf-actions { display: flex; flex-wrap: wrap; gap: var(--s-3); margin-top: var(--s-2); }
+</style>

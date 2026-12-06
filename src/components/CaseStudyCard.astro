@@ -1,0 +1,40 @@
+---
+import type { CollectionEntry } from "astro:content";
+import ArchGlyph from "./ArchGlyph.astro";
+interface Props { entry: CollectionEntry<"work">; featured?: boolean; index?: string }
+const { entry, featured = false, index } = Astro.props;
+const d = entry.data;
+const id = entry.id as "agentic-trace-replayer" | "ai-authoring-agent" | "enterprise-knowledge-assistant";
+---
+<article class:list={["cs-card cell", { featured }]}>
+  <a href={`/work/${entry.id}`} class="cs-link" data-track="case_study_view" data-location="card" aria-label={`${d.title}: read the case study`}></a>
+  <div class="cs-body">
+    <div class="sr-row">
+      <span class="chip chip-lab">Lab · Internal build</span>
+      {index && <span class="label">{index}</span>}
+    </div>
+    <h3 class="h3 cs-title" style={`view-transition-name: cs-${entry.id}`}>{d.title}</h3>
+    <p class="muted cs-problem">{d.problem}</p>
+    <div class="chips">{d.stack.slice(0, 3).map((s) => <span class="chip">{s}</span>)}</div>
+    <span class="arrow-link cs-more" aria-hidden="true">Read the teardown <svg class="arrow" width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+  </div>
+  <div class="cs-glyph"><ArchGlyph id={id} /></div>
+</article>
+
+<style>
+  .cs-card { position: relative; display: grid; gap: var(--s-5); padding: var(--s-6); transition: background var(--dur-base) var(--ease-out); }
+  .cs-card:hover, .cs-card:focus-within { background: var(--surface-2); box-shadow: var(--specular); }
+  .cs-link { position: absolute; inset: 0; z-index: 1; }
+  .cs-link:focus-visible { outline-offset: -2px; }
+  .cs-body { display: grid; gap: var(--s-4); align-content: start; }
+  .cs-title { transition: color var(--dur-fast) var(--ease-out); }
+  .cs-card:hover .cs-title { color: var(--text); }
+  .cs-problem { font-size: 0.9375rem; }
+  .cs-more { font-size: 0.875rem; color: var(--text-muted); margin-top: var(--s-2); }
+  .cs-card:hover .cs-more { color: var(--text); }
+  .cs-glyph { border: 1px solid var(--border); background: var(--bg); border-radius: var(--radius-cell); padding: var(--s-3); align-self: end; }
+  @media (min-width: 1280px) {
+    .cs-card.featured { grid-template-columns: 1.1fr 1fr; align-items: stretch; }
+    .cs-card.featured .cs-glyph { display: grid; align-content: center; }
+  }
+</style>

@@ -1,0 +1,124 @@
+---
+import "../styles/tokens.css";
+import "../styles/base.css";
+import site from "../content/site.json";
+import Nav from "../components/Nav.astro";
+import Footer from "../components/Footer.astro";
+import StickyBar from "../components/StickyBar.astro";
+
+interface Props {
+  title: string;
+  description: string;
+  /** Path for canonical + OG image, e.g. "/services" */
+  path?: string;
+  ogSlug?: string;
+  jsonLd?: Record<string, unknown> | Record<string, unknown>[];
+  /** Show the sticky mobile CTA bar (hidden on /contact) */
+  stickyBar?: boolean;
+  bodyClass?: string;
+}
+const { title, description, path = "/", ogSlug = "default", jsonLd, stickyBar = true, bodyClass = "" } = Astro.props;
+const canonical = site.url + (path === "/" ? "/" : path.replace(/\/+$/, ""));
+const og = new URL(`/og/${ogSlug}.png`, site.url).href;
+const ld = jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : [];
+const gaId = import.meta.env.PUBLIC_GA_ID ?? "";
+---
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="preload" href="/fonts/Geist-Variable.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/GeistMono-Variable.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="sitemap" href="/sitemap-index.xml" />
+    <meta name="theme-color" content="#0A0B0E" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Agentik" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={og} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={og} />
+    {ld.map((o) => <script type="application/ld+json" set:html={JSON.stringify(o)} />)}
+    <script is:inline>document.documentElement.classList.remove("no-js");</script>
+  </head>
+  <body class={bodyClass} data-ga={gaId}>
+    <a class="skip" href="#main">Skip to content</a>
+    <Nav />
+    <main id="main" class="rails">
+      <slot />
+    </main>
+    <Footer />
+    {stickyBar && <StickyBar />}
+    <noscript><style>.reveal{opacity:1;transform:none}</style></noscript>
+    <script>
+      // Analytics helper: queued until GA4 loads after the first interaction.
+      type Params = Record<string, string | number | boolean>;
+      const w = window as unknown as { trackAgentik: (e: string, p?: Params) => void; dataLayer: unknown[]; gtag?: (...a: unknown[]) => void };
+      const queue: [string, Params][] = [];
+      w.trackAgentik = (event, params = {}) => {
+        if (w.gtag) w.gtag("event", event, params);
+        else queue.push([event, params]);
+      };
+      const gaId = document.body.dataset.ga;
+      const loadGa = () => {
+        if (!gaId || w.gtag) return;
+        w.dataLayer = w.dataLayer || [];
+        w.gtag = function () { w.dataLayer.push(arguments); };
+        w.gtag("js", new Date());
+        w.gtag("config", gaId, { send_page_view: true });
+        const s = document.createElement("script");
+        s.async = true;
+        s.src = `https://www.googletagmanager.com/gtag/js?id=${gaId}`;
+        document.head.appendChild(s);
+        for (const [e, p] of queue) w.gtag("event", e, p);
+        queue.length = 0;
+      };
+      for (const ev of ["pointerdown", "keydown", "touchstart", "scroll"]) {
+        addEventListener(ev, loadGa, { once: true, passive: true });
+      }
+
+      // CTA clicks
+      document.addEventListener("click", (e) => {
+        const a = (e.target as HTMLElement).closest<HTMLElement>("[data-track]");
+        if (!a) return;
+        w.trackAgentik(a.dataset.track!, { location: a.dataset.location ?? "unknown" });
+      });
+
+      // Section reveal
+      const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+      const items = document.querySelectorAll<HTMLElement>(".reveal");
+      if (reduce || !("IntersectionObserver" in window)) {
+        items.forEach((el) => el.classList.add("in"));
+      } else {
+        const io = new IntersectionObserver((entries) => {
+          for (const en of entries) {
+            if (!en.isIntersecting) continue;
+            const el = en.target as HTMLElement;
+            const group = el.parentElement;
+            const siblings = group ? Array.from(group.children).filter((c) => c.classList.contains("reveal")) : [el];
+            el.style.setProperty("--d", `${Math.min(siblings.indexOf(el), 8) * 60}ms`);
+            el.classList.add("in");
+            io.unobserve(el);
+          }
+        }, { threshold: 0.15, rootMargin: "0px 0px -5% 0px" });
+        items.forEach((el) => io.observe(el));
+      }
+
+      // Nav surface after 24px of scroll
+      const nav = document.getElementById("site-nav");
+      const onScroll = () => nav?.classList.toggle("scrolled", scrollY > 24);
+      onScroll();
+      addEventListener("scroll", onScroll, { passive: true });
+    </script>
+  </body>
+</html>

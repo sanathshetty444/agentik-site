@@ -1,0 +1,37 @@
+---
+import { getCollection } from "astro:content";
+import SectionLabel from "../components/ui/SectionLabel.astro";
+const services = (await getCollection("services")).sort((a, b) => a.data.index.localeCompare(b.data.index));
+---
+<section id="services" class="section" aria-labelledby="services-heading">
+  <div class="container">
+    <div class="section-head">
+      <SectionLabel index="02" label="Capabilities" />
+      <h2 id="services-heading" class="h2 reveal">Four ways we engineer intelligence into your product</h2>
+      <p class="lead reveal">Each starts with the business problem, not the model. Every engagement ships with evaluation, tracing and cost controls built in.</p>
+    </div>
+    <div class="matrix services-matrix frame">
+      <span class="xh"></span>
+      {services.map((s) => (
+        <article class="cell is-link reveal">
+          <div class="sr-row">
+            <span class="label">{s.data.index}</span>
+            <span class="label faint">{s.data.capabilities.length} capabilities</span>
+          </div>
+          <h3 class="h3"><a href={`/services#${s.id}`} class="stretch">{s.data.name}</a></h3>
+          <p class="muted">{s.data.outcome}</p>
+          <div class="chips">{s.data.capabilities.map((c) => <span class="chip">{c}</span>)}</div>
+          <span class="arrow-link small" aria-hidden="true">Learn more <svg class="arrow" width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .services-matrix { grid-template-columns: 1fr; }
+  @media (min-width: 768px) { .services-matrix { grid-template-columns: 1fr 1fr; } }
+  .stretch::after { content: ""; position: absolute; inset: 0; }
+  .small { font-size: 0.875rem; margin-top: var(--s-2); }
+  .cell p { font-size: 0.9375rem; }
+</style>

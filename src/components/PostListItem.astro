@@ -1,0 +1,27 @@
+---
+import type { CollectionEntry } from "astro:content";
+interface Props { entry: CollectionEntry<"insights"> }
+const { entry } = Astro.props;
+const d = entry.data;
+const date = d.date.toLocaleDateString("en-GB", { day: "2-digit", month: "short", year: "numeric" });
+---
+<article class="post reveal">
+  <div class="post-meta">
+    <time class="label" datetime={d.date.toISOString().slice(0, 10)}>{date}</time>
+    <span class="chip">{d.tags[0]}</span>
+  </div>
+  <div class="post-main">
+    <h3 class="h3"><a href={`/insights/${entry.id}`} class="link post-title">{d.title}</a></h3>
+    <p class="muted post-sum">{d.summary}</p>
+  </div>
+  <span class="label post-read">{d.readMinutes} min read</span>
+</article>
+
+<style>
+  .post { display: grid; gap: var(--s-3); padding-block: var(--s-5); border-bottom: 1px solid var(--border); }
+  @media (min-width: 768px) { .post { grid-template-columns: 180px 1fr 100px; gap: var(--s-6); align-items: start; } .post-read { text-align: right; } }
+  .post-meta { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-3); }
+  .post-main { display: grid; gap: var(--s-2); }
+  .post-title { color: var(--text); }
+  .post-sum { font-size: 0.9375rem; max-width: 60ch; }
+</style>

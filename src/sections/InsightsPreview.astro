@@ -1,0 +1,24 @@
+---
+import { getCollection } from "astro:content";
+import SectionLabel from "../components/ui/SectionLabel.astro";
+import PostListItem from "../components/PostListItem.astro";
+const posts = (await getCollection("insights")).sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf()).slice(0, 3);
+---
+<section id="insights" class="section divider" aria-labelledby="ins-heading">
+  <div class="container">
+    <div class="section-head">
+      <SectionLabel index="07" label="Insights" />
+      <h2 id="ins-heading" class="h2 reveal">Engineering notes from production AI systems</h2>
+      <p class="lead reveal">What we have learned building, evaluating and operating LLM systems, written for the engineers and leaders who have to make them work.</p>
+    </div>
+    <div class="post-list">
+      {posts.map((p) => <PostListItem entry={p} />)}
+    </div>
+    <p class="more reveal"><a class="arrow-link" href="/insights">All writing <svg class="arrow" width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a></p>
+  </div>
+</section>
+
+<style>
+  .post-list { border-top: 1px solid var(--border); }
+  .more { margin-top: var(--s-5); }
+</style>

@@ -1,0 +1,35 @@
+---
+import site from "../content/site.json";
+import Button from "./ui/Button.astro";
+interface Props { index?: string; heading?: string; location?: string }
+const { index = "08", heading = "Have a product that should be smarter?", location = "final_cta" } = Astro.props;
+---
+<section class="section cta-band blueprint" data-cta-zone aria-labelledby="cta-heading">
+  <div class="container">
+    <div class="cta-frame frame">
+      <span class="xh"></span>
+      <div class="cta-inner">
+        <div class="stack-4">
+          <p class="label"><span>{index}</span> · Start a conversation</p>
+          <h2 id="cta-heading" class="h2">{heading}</h2>
+          <p class="lead">Tell us what you are building or fixing. You will hear back from Sanath within {site.responseSla}, with a straight answer on whether and how we can help.</p>
+        </div>
+        <div class="cta-actions">
+          <Button href="/contact" size="lg" track="cta_click" location={location}>Discuss your project</Button>
+          <a class="link mono email" href={`mailto:${site.email}`}>{site.email}</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .cta-band { background: var(--surface-3); border-block: 1px solid var(--border); }
+  .cta-frame { border: 1px solid var(--border); background: rgba(16, 18, 23, 0.6); padding: clamp(var(--s-6), 5vw, var(--s-8)); }
+  .cta-inner { display: grid; gap: var(--s-6); }
+  @media (min-width: 1024px) { .cta-inner { grid-template-columns: 1.4fr 1fr; align-items: end; } }
+  .cta-actions { display: grid; gap: var(--s-4); justify-items: start; }
+  @media (min-width: 1024px) { .cta-actions { justify-items: end; } }
+  .email { color: var(--text-muted); font-size: 0.9375rem; }
+  .email:hover { color: var(--text); }
+</style>

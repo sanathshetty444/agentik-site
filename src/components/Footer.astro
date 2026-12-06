@@ -1,0 +1,58 @@
+---
+import site from "../content/site.json";
+import services from "../content/services.json";
+const year = new Date().getFullYear();
+---
+<footer class="footer divider">
+  <div class="container">
+    <div class="foot-grid">
+      <div class="stack-3">
+        <a href="/" class="wordmark">AGENTIK</a>
+        <p class="muted small">Intelligence engineered into products. A founder-led AI engineering studio building production systems for ambitious teams.</p>
+        <p class="label">{site.locationShort} · Working globally</p>
+      </div>
+      <div class="stack-3">
+        <p class="label">Pages</p>
+        <ul class="plain">
+          <li><a class="link" href="/services">Services</a></li>
+          <li><a class="link" href="/work">Work</a></li>
+          <li><a class="link" href="/about">About</a></li>
+          <li><a class="link" href="/insights">Insights</a></li>
+          <li><a class="link" href="/contact">Contact</a></li>
+        </ul>
+      </div>
+      <div class="stack-3">
+        <p class="label">Capabilities</p>
+        <ul class="plain">
+          {services.map((s) => <li><a class="link" href={`/services#${s.id}`}>{s.name}</a></li>)}
+        </ul>
+      </div>
+      <div class="stack-3">
+        <p class="label">Reach us</p>
+        <ul class="plain">
+          <li><a class="link mono" href={`mailto:${site.email}`}>{site.email}</a></li>
+          <li><a class="link" href={site.linkedinUrl} rel="noopener" target="_blank">LinkedIn ↗</a></li>
+          <li><a class="link" href={site.githubUrl} rel="noopener" target="_blank">GitHub ↗</a></li>
+          <li><a class="link" href={site.bookingUrl} rel="noopener" target="_blank" data-track="booking_click" data-location="footer">Book a discovery call ↗</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span class="label">© {year} Agentik · {site.locationShort}</span>
+      <span class="label">Built with care, measured in traces</span>
+    </div>
+  </div>
+</footer>
+
+<style>
+  .footer { padding-block: var(--s-8) var(--s-6); }
+  .foot-grid { display: grid; gap: var(--s-6); grid-template-columns: 1fr; }
+  @media (min-width: 640px) { .foot-grid { grid-template-columns: 1fr 1fr; } }
+  @media (min-width: 1024px) { .foot-grid { grid-template-columns: 1.6fr 1fr 1.2fr 1.2fr; gap: var(--s-7); } }
+  .wordmark { font-family: var(--font-mono); font-weight: 600; letter-spacing: 0.18em; font-size: 0.9375rem; }
+  .small { font-size: 0.9375rem; max-width: 32ch; }
+  .plain { list-style: none; display: grid; gap: var(--s-2); }
+  .plain a { color: var(--text-muted); font-size: 0.9375rem; }
+  .plain a:hover { color: var(--text); }
+  .foot-bottom { display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--s-3); margin-top: var(--s-8); padding-top: var(--s-5); border-top: 1px solid var(--border); }
+</style>

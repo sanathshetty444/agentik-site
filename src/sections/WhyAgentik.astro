@@ -1,0 +1,33 @@
+---
+import SectionLabel from "../components/ui/SectionLabel.astro";
+const claims = [
+  { i: "01", t: "Founder-led engineering on every commit", d: "The person you talk to in the first call is the person writing the architecture and reviewing every line that ships. No handoff to a junior team." },
+  { i: "02", t: "Evaluation, tracing and cost controls from day one", d: "Every model call is traced, every feature has a cost ceiling, and a regression suite runs in CI before anything reaches your users." },
+  { i: "03", t: "Weekly working software, never slide decks", d: "Progress is a deployed staging environment you can click through, not a status report. If a week produces nothing usable, you hear why." },
+  { i: "04", t: "Clean repositories built for your team to own", d: "Typed code, infrastructure as code, documentation written alongside the system and pairing sessions so your engineers can change it without us." },
+];
+---
+<section class="section divider" aria-labelledby="why-heading">
+  <div class="container">
+    <div class="section-head">
+      <SectionLabel index="05" label="Why Agentik" />
+      <h2 id="why-heading" class="h2 reveal">Four claims you can verify in the first two weeks</h2>
+      <p class="lead reveal">No logos, no testimonials and no invented percentages. These are commitments about how we work, and each one is visible in the repository and the traces.</p>
+    </div>
+    <div class="matrix why-grid">
+      {claims.map((c) => (
+        <article class="cell reveal">
+          <p class="label">{c.i} /</p>
+          <h3 class="h3">{c.t}</h3>
+          <p class="muted">{c.d}</p>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .why-grid { grid-template-columns: 1fr; }
+  @media (min-width: 768px) { .why-grid { grid-template-columns: 1fr 1fr; } }
+  .cell p.muted { font-size: 0.9375rem; }
+</style>

@@ -1,0 +1,107 @@
+---
+import { getCollection, getEntry, render } from "astro:content";
+import "../../styles/prose.css";
+import Base from "../../layouts/Base.astro";
+import site from "../../content/site.json";
+import Button from "../../components/ui/Button.astro";
+import CTABand from "../../components/CTABand.astro";
+
+export async function getStaticPaths() {
+  const posts = await getCollection("insights");
+  return posts.map((entry) => ({ params: { slug: entry.id }, props: { entry } }));
+}
+const { entry } = Astro.props;
+const { Content, headings } = await render(entry);
+const d = entry.data;
+const toc = headings.filter((h) => h.depth === 2);
+const service = await getEntry("services", d.service);
+const work = await getEntry("work", d.work);
+const iso = d.date.toISOString().slice(0, 10);
+const date = d.date.toLocaleDateString("en-GB", { day: "2-digit", month: "long", year: "numeric" });
+const url = `${site.url}/insights/${entry.id}`;
+const jsonLd = [
+  { "@context": "https://schema.org", "@type": "TechArticle", headline: d.title, description: d.summary, datePublished: iso, dateModified: iso,
+    author: { "@type": "Person", name: site.founder }, publisher: { "@type": "Organization", name: "Agentik", url: site.url }, mainEntityOfPage: url, url, keywords: d.tags.join(", "), image: `${site.url}/og/insights-${entry.id}.png` },
+  { "@context": "https://schema.org", "@type": "BreadcrumbList", itemListElement: [
+    { "@type": "ListItem", position: 1, name: "Home", item: site.url + "/" },
+    { "@type": "ListItem", position: 2, name: "Insights", item: site.url + "/insights" },
+    { "@type": "ListItem", position: 3, name: d.title, item: url },
+  ] },
+];
+const title = d.title.length > 42 ? d.title : `${d.title} — Agentik`;
+---
+<Base title={title} description={d.summary} path={`/insights/${entry.id}`} ogSlug={`insights-${entry.id}`} jsonLd={jsonLd}>
+  <article>
+    <header class="section post-head divider-b">
+      <div class="container">
+        <nav class="crumbs label" aria-label="Breadcrumb"><a href="/insights">Insights</a><span aria-hidden="true"> / </span><span>{d.tags[0]}</span></nav>
+        <div class="stack-4 post-head-inner">
+          <div class="post-meta">
+            <time class="label" datetime={iso}>{date}</time>
+            {d.tags.map((t) => <span class="chip">{t}</span>)}
+            <span class="label">{d.readMinutes} min read</span>
+          </div>
+          <h1 class="h1">{d.title}</h1>
+          <p class="lead">{d.summary}</p>
+        </div>
+      </div>
+    </header>
+
+    <div class="container post-layout section">
+      <aside class="post-side only-desktop">
+        {toc.length > 0 && (
+          <nav class="toc" aria-label="On this page">
+            <p class="label">On this page</p>
+            <ol>{toc.map((h) => <li><a href={`#${h.slug}`}>{h.text}</a></li>)}</ol>
+          </nav>
+        )}
+        <p class="label">Written by</p>
+        <p class="muted small">{site.founder}, founder of Agentik</p>
+      </aside>
+      <div class="prose"><Content /></div>
+    </div>
+
+    <section class="section divider" aria-labelledby="next-h">
+      <div class="container">
+        <div class="matrix next-grid">
+          <div class="cell">
+            <p class="label">Related capability</p>
+            <h2 id="next-h" class="h3">{service?.data.name}</h2>
+            <p class="muted small">{service?.data.outcome}</p>
+            <a class="arrow-link small" href={`/services#${d.service}`}>See the capability <svg class="arrow" width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+          </div>
+          <div class="cell">
+            <p class="label">Related case study</p>
+            <h3 class="h3">{work?.data.title}</h3>
+            <p class="muted small">{work?.data.problem}</p>
+            <a class="arrow-link small" href={`/work/${d.work}`}>Read the teardown <svg class="arrow" width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+          </div>
+          <div class="cell">
+            <p class="label">Talk to us</p>
+            <h3 class="h3">Facing this in your own system?</h3>
+            <p class="muted small">A short call is usually enough to say whether we can help and what it would take.</p>
+            <div><Button href="/contact" track="cta_click" location="insight_footer">Discuss your project</Button></div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </article>
+  <CTABand index="02" location="insight_cta" />
+</Base>
+
+<style>
+  .crumbs { margin-bottom: var(--s-5); }
+  .crumbs a:hover { color: var(--text); }
+  .post-head { padding-bottom: var(--s-7); }
+  .post-head-inner { max-width: 52rem; }
+  .post-meta { display: flex; flex-wrap: wrap; gap: var(--s-3); align-items: center; }
+  .post-layout { display: grid; gap: var(--s-7); }
+  @media (min-width: 1024px) { .post-layout { grid-template-columns: 240px 1fr; gap: var(--s-9); } .post-side { position: sticky; top: 96px; align-self: start; } }
+  .post-side { display: grid; gap: var(--s-4); align-content: start; }
+  .toc ol { list-style: none; display: grid; gap: var(--s-2); margin-top: var(--s-2); }
+  .toc a { font-size: 0.875rem; color: var(--text-muted); display: block; padding-left: var(--s-3); border-left: 1px solid var(--border); transition: color var(--dur-fast), border-color var(--dur-fast); }
+  .toc a:hover { color: var(--text); border-left-color: var(--text); }
+  .small { font-size: 0.9375rem; }
+  .next-grid { grid-template-columns: 1fr; }
+  @media (min-width: 1024px) { .next-grid { grid-template-columns: repeat(3, 1fr); } }
+</style>

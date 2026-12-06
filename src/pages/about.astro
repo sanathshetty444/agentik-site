@@ -1,0 +1,100 @@
+---
+import Base from "../layouts/Base.astro";
+import site from "../content/site.json";
+import SectionLabel from "../components/ui/SectionLabel.astro";
+import Button from "../components/ui/Button.astro";
+import Process from "../sections/Process.astro";
+import CTABand from "../components/CTABand.astro";
+const principles = [
+  { i: "01", t: "Correct before clever", d: "A boring system that gives the right answer beats an impressive one that is right most of the time. We define correct, in writing, before choosing a model." },
+  { i: "02", t: "Measure everything that matters", d: "Quality, latency and cost are tracked per feature from the first commit. If it is not traced, it is not finished." },
+  { i: "03", t: "Humans stay in the loop where the cost of error is high", d: "Automation earns autonomy. Until it does, a person approves, corrects or overrides, and the system learns from that." },
+  { i: "04", t: "Build for the team that comes after us", d: "Typed code, documented decisions, infrastructure as code. Our exit criterion is your engineers shipping a change without us." },
+];
+const toolchain = [
+  { area: "Orchestration", tools: ["Claude, GPT and open-weight models", "Tool calling and structured output", "Multi-agent and multi-model routing", "Streaming, retries, fallbacks"] },
+  { area: "Retrieval", tools: ["Postgres and pgvector", "BM25 and dense hybrid search", "Cross-encoder rerankers", "Structure-aware chunking"] },
+  { area: "Evals and observability", tools: ["OpenTelemetry tracing", "Langfuse-style span analysis", "Faithfulness and relevance scoring", "Regression gates in CI"] },
+  { area: "Web and platform", tools: ["TypeScript, Node and Python", "Queues, workers, event sourcing", "AWS, GCP and Vercel", "Terraform and Pulumi"] },
+];
+const jsonLd = [
+  { "@context": "https://schema.org", "@type": "BreadcrumbList", itemListElement: [
+    { "@type": "ListItem", position: 1, name: "Home", item: site.url + "/" },
+    { "@type": "ListItem", position: 2, name: "About", item: site.url + "/about" },
+  ] },
+  { "@context": "https://schema.org", "@type": "Person", name: site.founder, jobTitle: "Founder and AI systems engineer", worksFor: { "@type": "Organization", name: "Agentik", url: site.url }, url: site.linkedinUrl },
+];
+---
+<Base title="About Agentik — founder-led AI engineering" description="Agentik is led by Sanath, an AI systems engineer focused on reliable production software over brittle demos. Principles, method and toolchain." path="/about" ogSlug="about" jsonLd={jsonLd}>
+  <section class="section divider-b">
+    <div class="container about-grid">
+      <div class="section-head">
+        <SectionLabel index="About" label="Founder-led" />
+        <h1 class="h1 reveal">Built by an engineer who has shipped the hard parts</h1>
+        <p class="lead reveal">Agentik is led by {site.founder}, an AI systems engineer focused on reliable production software over brittle demos. The studio exists because most AI projects fail after the demo, and the fix is engineering discipline, not a better prompt.</p>
+      </div>
+      <div class="about-aside reveal">
+        <dl class="kv">
+          <dt>Founder</dt><dd>{site.founder}</dd>
+          <dt>Focus</dt><dd>LLM systems, retrieval, evaluation, platform engineering</dd>
+          <dt>Base</dt><dd>{site.location}</dd>
+          <dt>Email</dt><dd><a class="link mono" href={`mailto:${site.email}`}>{site.email}</a></dd>
+        </dl>
+        <Button href={site.bookingUrl} variant="secondary" track="booking_click" location="about" target="_blank" rel="noopener">Book a discovery call</Button>
+      </div>
+    </div>
+  </section>
+
+  <section class="section divider-b" aria-labelledby="principles-h">
+    <div class="container">
+      <div class="section-head">
+        <SectionLabel index="02" label="Principles" />
+        <h2 id="principles-h" class="h2 reveal">Four engineering principles we do not negotiate</h2>
+      </div>
+      <div class="matrix p-grid">
+        {principles.map((p) => (
+          <article class="cell reveal">
+            <p class="label">{p.i} /</p>
+            <h3 class="h3">{p.t}</h3>
+            <p class="muted small">{p.d}</p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <Process index="03" idPrefix="about-ps" />
+
+  <section class="section divider-b" aria-labelledby="tools-h">
+    <div class="container">
+      <div class="section-head">
+        <SectionLabel index="04" label="Toolchain" />
+        <h2 id="tools-h" class="h2 reveal">The tools we reach for, by layer</h2>
+        <p class="lead reveal">Chosen per project against the evaluation set, never by default. This is the shortlist.</p>
+      </div>
+      <div class="matrix t-grid">
+        {toolchain.map((t) => (
+          <div class="cell reveal">
+            <p class="label">{t.area}</p>
+            <ul class="list">{t.tools.map((x) => <li>{x}</li>)}</ul>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <CTABand index="05" heading="Want to talk through a problem first?" location="about_cta" />
+</Base>
+
+<style>
+  .about-grid { display: grid; gap: var(--s-7); }
+  @media (min-width: 1024px) { .about-grid { grid-template-columns: 7fr 4fr; gap: var(--s-9); align-items: start; } }
+  .about-aside { display: grid; gap: var(--s-5); justify-items: start; border: 1px solid var(--border); background: var(--surface-1); padding: var(--s-6); border-radius: var(--radius-cell); }
+  .p-grid { grid-template-columns: 1fr; }
+  @media (min-width: 768px) { .p-grid { grid-template-columns: 1fr 1fr; } }
+  .t-grid { grid-template-columns: 1fr; }
+  @media (min-width: 640px) { .t-grid { grid-template-columns: 1fr 1fr; } }
+  @media (min-width: 1024px) { .t-grid { grid-template-columns: repeat(4, 1fr); } }
+  .small { font-size: 0.9375rem; }
+  .list li { font-size: 0.9375rem; }
+</style>

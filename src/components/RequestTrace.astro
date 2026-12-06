@@ -1,0 +1,113 @@
+---
+/* Telemetry-grade span waterfall for the hero. Desktop: 5 nodes; mobile: 3 nodes.
+   Animation runs once on load, replays on hover/focus; reduced motion shows the end state. */
+const nodes = [
+  { i: "01", label: "PROMPT INGRESS", ms: "0ms", meta: "schema_validated", off: 0, w: 2 },
+  { i: "02", label: "HYBRID RETRIEVAL", ms: "42ms", meta: "bm25 + dense · k=6", off: 0, w: 25 },
+  { i: "03", label: "MODEL ROUTER", ms: "162ms", meta: "primary_llm · temp=0.1", off: 25, w: 95 },
+  { i: "04", label: "TOOL EXECUTION", ms: "68ms", meta: "erp.verify_order() -> 200", off: 120, w: 40 },
+  { i: "05", label: "VERIFIED STREAM", ms: "40ms", meta: "faithfulness=0.98 · cited", off: 160, w: 24 },
+];
+const rowH = 70;
+const y0 = 18;
+const bx = 16, bw = 262, bh = 48, cx = bx + bw / 2;
+const barX = 300, barW = 184;
+---
+<div id="trace" class="trace" tabindex="0" aria-label="Execution trace of a single request through retrieval, model routing, a tool call and a verified streamed response">
+  <div class="trace-head">
+    <span class="mono">SPAN_TRACE // tr_09f4a</span>
+    <span class="status"><span class="dot"></span>200 OK · 312ms</span>
+  </div>
+
+  <svg class="trace-svg only-desktop" viewBox="0 0 500 370" role="img" aria-hidden="true" font-family="var(--font-mono)">
+    <!-- waterfall scale -->
+    <line x1={barX} y1="8" x2={barX} y2="362" class="grid" />
+    <line x1={barX + barW} y1="8" x2={barX + barW} y2="362" class="grid" />
+    <text x={barX} y="10" class="tick">0</text>
+    <text x={barX + barW} y="10" class="tick" text-anchor="end">312ms</text>
+    <!-- signal packet path behind the boxes -->
+    <path class="packet" d={`M${cx} ${y0 + bh} V${y0 + rowH * 4}`} pathLength="1" />
+    {nodes.map((n, k) => {
+      const y = y0 + k * rowH;
+      return (
+        <g class="node" style={`--i:${k}`}>
+          {k < nodes.length - 1 && <path class="conn" d={`M${cx} ${y + bh} V${y + rowH}`} />}
+          <rect x={bx} y={y} width={bw} height={bh} rx="2" class="box" />
+          <text x={bx + 14} y={y + 20} class="idx">{n.i}</text>
+          <text x={bx + 40} y={y + 20} class="lbl">{n.label}</text>
+          <text x={bx + 40} y={y + 37} class="meta">{n.meta}</text>
+          <rect x={bx + bw - 58} y={y + 12} width="46" height="18" rx="2" class="pill" />
+          <text x={bx + bw - 35} y={y + 24.5} class="ms" text-anchor="middle">{n.ms}</text>
+          <rect x={barX + n.off} y={y + 18} width={n.w} height="12" class="bar" style={`transform-origin:${barX + n.off}px ${y + 24}px`} />
+        </g>
+      );
+    })}
+  </svg>
+
+  <svg class="trace-svg only-mobile" viewBox="0 0 350 176" role="img" aria-hidden="true" font-family="var(--font-mono)">
+    <path class="packet" d="M108 88 H124 M224 88 H240" pathLength="1" />
+    <g class="node" style="--i:0">
+      <rect x="8" y="60" width="100" height="56" rx="2" class="box" />
+      <text x="20" y="80" class="idx">01</text>
+      <text x="20" y="97" class="lbl">PROMPT</text>
+      <text x="20" y="110" class="meta">0ms</text>
+    </g>
+    <g class="node" style="--i:1">
+      <path class="conn" d="M108 88 H124" />
+      <rect x="124" y="60" width="100" height="56" rx="2" class="box" />
+      <text x="136" y="80" class="idx">02</text>
+      <text x="136" y="97" class="lbl">RETRIEVE + ROUTE</text>
+      <text x="136" y="110" class="meta">204ms</text>
+    </g>
+    <g class="node" style="--i:2">
+      <path class="conn" d="M224 88 H240" />
+      <rect x="240" y="60" width="100" height="56" rx="2" class="box" />
+      <text x="252" y="80" class="idx">03</text>
+      <text x="252" y="97" class="lbl">VERIFIED</text>
+      <text x="252" y="110" class="meta">faithful · cited</text>
+    </g>
+    <g class="node" style="--i:0"><rect x="8" y="140" width="2" height="8" class="bar" style="transform-origin:8px 144px" /></g>
+    <g class="node" style="--i:1"><rect x="8" y="140" width="218" height="8" class="bar" style="transform-origin:8px 144px" /></g>
+    <g class="node" style="--i:2"><rect x="226" y="140" width="114" height="8" class="bar" style="transform-origin:226px 144px" /></g>
+    <text x="8" y="166" class="tick">0</text>
+    <text x="340" y="166" class="tick" text-anchor="end">312ms</text>
+  </svg>
+</div>
+
+<script is:inline>(()=>{const p=document.getElementById("trace");if(!p)return;const r=()=>{p.classList.remove("play");void p.offsetWidth;p.classList.add("play")};p.addEventListener("mouseenter",r);p.addEventListener("focus",r);requestAnimationFrame(r)})();</script>
+
+<style>
+  .trace { background: var(--surface-1); border: 1px solid var(--border); border-radius: var(--radius-cell); overflow: hidden; }
+  .trace:focus-visible { outline-offset: 4px; }
+  .trace-head { display: flex; justify-content: space-between; align-items: center; gap: var(--s-3); height: 40px; padding: 0 var(--s-4); border-bottom: 1px solid var(--border); font-size: 11px; letter-spacing: 0.06em; color: var(--text-faint); }
+  .trace-head > .mono { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
+  .status { display: inline-flex; align-items: center; gap: 6px; color: var(--cyan); font-family: var(--font-mono); font-variant-numeric: tabular-nums; white-space: nowrap; flex-shrink: 0; }
+  .dot { width: 6px; height: 6px; border-radius: 50%; background: var(--cyan); box-shadow: 0 0 0 2px rgba(47, 214, 232, 0.18); }
+  .trace-svg { width: 100%; height: auto; padding: var(--s-3); }
+  .only-desktop { display: block; }
+  .only-mobile { display: none; }
+  @media (max-width: 639.98px) { .only-desktop { display: none; } .only-mobile { display: block; } }
+
+  .grid { stroke: var(--border); stroke-width: 1; stroke-dasharray: 2 4; }
+  .tick { fill: var(--text-faint); font-size: 9px; }
+  .conn { stroke: var(--border-strong); stroke-width: 1.5; fill: none; }
+  .box { fill: var(--surface-2); stroke: var(--border-strong); stroke-width: 1; }
+  .idx { fill: var(--text-faint); font-size: 10px; font-weight: 500; }
+  .lbl { fill: var(--text); font-size: 10.5px; font-weight: 500; letter-spacing: 0.06em; }
+  .meta { fill: var(--text-muted); font-size: 9px; }
+  .pill { fill: var(--bg); stroke: var(--border); }
+  .ms { fill: var(--cyan); font-size: 9px; }
+  .bar { fill: var(--cyan); opacity: 0.85; }
+  .packet { stroke: var(--cyan); stroke-width: 1.5; fill: none; opacity: 0; stroke-dasharray: 1; stroke-dashoffset: 0; }
+
+  /* End state is the default; .play runs the sequence from the start. */
+  .play .node { animation: lit var(--dur-slow) var(--ease-out) both; animation-delay: calc(var(--i) * 0.28s); }
+  .play .bar { animation: grow 0.5s var(--ease-out) both; animation-delay: calc(var(--i) * 0.28s + 0.1s); }
+  .play .packet { animation: run 1.4s var(--ease-out) both; }
+  .play .box { animation: edge 0.6s var(--ease-out) both; animation-delay: calc(var(--i) * 0.28s); }
+  @keyframes lit { from { opacity: 0.3; } to { opacity: 1; } }
+  @keyframes grow { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+  @keyframes edge { 0% { stroke: var(--border-strong); } 40% { stroke: var(--cyan); } 100% { stroke: var(--border-strong); } }
+  @keyframes run { 0% { stroke-dashoffset: 1; opacity: 1; } 85% { stroke-dashoffset: 0; opacity: 1; } 100% { stroke-dashoffset: 0; opacity: 0; } }
+  @media (prefers-reduced-motion: reduce) { .play .node, .play .bar, .play .packet, .play .box { animation: none; } }
+</style>

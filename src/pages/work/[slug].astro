@@ -1,0 +1,79 @@
+---
+import { getCollection, render } from "astro:content";
+import "../../styles/prose.css";
+import Base from "../../layouts/Base.astro";
+import site from "../../content/site.json";
+import ArchGlyph from "../../components/ArchGlyph.astro";
+import Button from "../../components/ui/Button.astro";
+import CTABand from "../../components/CTABand.astro";
+
+export async function getStaticPaths() {
+  const work = await getCollection("work");
+  return work.map((entry) => ({ params: { slug: entry.id }, props: { entry } }));
+}
+const { entry } = Astro.props;
+const { Content } = await render(entry);
+const d = entry.data;
+const id = entry.id as "agentic-trace-replayer" | "ai-authoring-agent" | "enterprise-knowledge-assistant";
+const related = (await getCollection("insights")).filter((p) => p.data.work === entry.id).slice(0, 2);
+const jsonLd = { "@context": "https://schema.org", "@type": "BreadcrumbList", itemListElement: [
+  { "@type": "ListItem", position: 1, name: "Home", item: site.url + "/" },
+  { "@type": "ListItem", position: 2, name: "Work", item: site.url + "/work" },
+  { "@type": "ListItem", position: 3, name: d.title, item: `${site.url}/work/${entry.id}` },
+] };
+const title = `${d.title} — Agentik`;
+---
+<Base title={title} description={d.summary} path={`/work/${entry.id}`} ogSlug={`work-${entry.id}`} jsonLd={jsonLd}>
+  <article>
+    <header class="section cs-head divider-b">
+      <div class="container">
+        <nav class="crumbs label" aria-label="Breadcrumb"><a href="/work">Work</a><span aria-hidden="true"> / </span><span>{entry.id}</span></nav>
+        <div class="cs-head-grid">
+          <div class="stack-4">
+            <span class="chip chip-lab">Lab · Internal build</span>
+            <h1 class="h1" style={`view-transition-name: cs-${entry.id}`}>{d.title}</h1>
+            <p class="lead">{d.summary}</p>
+          </div>
+        </div>
+        <div class="cs-diagram glyph-live reveal">
+          <div class="cs-diagram-head"><span class="mono faint">SYSTEM_DIAGRAM // {entry.id}</span><span class="mono faint">{d.pattern}</span></div>
+          <ArchGlyph id={id} detailed />
+        </div>
+      </div>
+    </header>
+
+    <div class="container cs-layout section">
+      <aside class="cs-side">
+        <dl class="kv">
+          <dt>Status</dt><dd>Internal build</dd>
+          <dt>Pattern</dt><dd>{d.pattern}</dd>
+          <dt>Stack</dt><dd><div class="chips">{d.stack.map((s) => <span class="chip">{s}</span>)}</div></dd>
+        </dl>
+        <Button href="/contact" track="cta_click" location="case_study_sidebar">Discuss a similar project</Button>
+        {related.length > 0 && (
+          <div class="stack-2 cs-related">
+            <p class="label">Related writing</p>
+            {related.map((r) => <a class="link" href={`/insights/${r.id}`}>{r.data.title}</a>)}
+          </div>
+        )}
+      </aside>
+      <div class="prose"><Content /></div>
+    </div>
+  </article>
+  <CTABand index="02" heading="Building something in the same shape?" location="case_study_cta" />
+</Base>
+
+<style>
+  .crumbs { margin-bottom: var(--s-5); }
+  .crumbs a:hover { color: var(--text); }
+  .cs-head { padding-bottom: var(--s-7); }
+  .cs-head-grid { max-width: 52rem; margin-bottom: var(--s-7); }
+  .cs-head-grid .chip { justify-self: start; }
+  .cs-diagram { border: 1px solid var(--border); background: var(--surface-1); border-radius: var(--radius-cell); padding: var(--s-4); }
+  .cs-diagram-head { display: flex; justify-content: space-between; gap: var(--s-4); font-size: 11px; letter-spacing: 0.06em; margin-bottom: var(--s-3); }
+  .cs-layout { display: grid; gap: var(--s-7); }
+  @media (min-width: 1024px) { .cs-layout { grid-template-columns: 280px 1fr; gap: var(--s-9); } .cs-side { position: sticky; top: 96px; } }
+  .cs-side { display: grid; gap: var(--s-5); align-content: start; justify-items: start; }
+  .cs-related a { display: block; font-size: 0.9375rem; color: var(--text-muted); }
+  .cs-related a:hover { color: var(--text); }
+</style>

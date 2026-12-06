@@ -1,0 +1,50 @@
+[
+  {
+    "id": "project-build",
+    "name": "Project build",
+    "shape": "Fixed scope, 4 to 12 weeks",
+    "suits": [
+      "A defined AI feature, workflow or MVP with a clear owner",
+      "Teams that want a production system, not a proof of concept",
+      "Founders who need senior engineering without a full-time hire"
+    ],
+    "includes": [
+      "Discover, design, build and evaluate stages",
+      "Weekly demos of working software",
+      "Evaluation suite, tracing and cost controls",
+      "Clean handover with documentation and pairing"
+    ]
+  },
+  {
+    "id": "fractional",
+    "name": "Fractional AI engineering",
+    "shape": "Retained, weekly cadence",
+    "suits": [
+      "Products where the AI surface keeps growing",
+      "Engineering teams that want a senior AI engineer embedded part-time",
+      "Companies between a prototype and a dedicated AI team"
+    ],
+    "includes": [
+      "A fixed number of engineering days per week",
+      "Architecture ownership and code review",
+      "Evaluation and observability kept healthy as the system changes",
+      "Hiring support when you build the in-house team"
+    ]
+  },
+  {
+    "id": "advisory",
+    "name": "Architecture advisory",
+    "shape": "Short, decision-focused",
+    "suits": [
+      "A platform or AI architecture decision with real money behind it",
+      "A system that is live and misbehaving on quality, latency or cost",
+      "Technical due diligence on an AI product or vendor"
+    ],
+    "includes": [
+      "Review of code, traces, data and architecture",
+      "A written recommendation with trade-offs",
+      "A working session with your engineering team",
+      "A build plan if you choose to proceed"
+    ]
+  }
+]

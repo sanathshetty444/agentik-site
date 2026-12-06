@@ -1,0 +1,107 @@
+/* Agentik design tokens — one dark theme, one accent. */
+@font-face {
+  font-family: "Geist";
+  src: url("/fonts/Geist-Variable.woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Geist Mono";
+  src: url("/fonts/GeistMono-Variable.woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+/* Metric-matched fallbacks so text does not jump when Geist arrives. */
+@font-face {
+  font-family: "Geist Fallback";
+  src: local("Inter"), local("Helvetica Neue"), local("Arial");
+  size-adjust: 100.5%;
+  ascent-override: 95%;
+  descent-override: 24%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: "Geist Mono Fallback";
+  src: local("SF Mono"), local("Menlo"), local("Consolas"), local("Courier New");
+  size-adjust: 98%;
+  ascent-override: 95%;
+  descent-override: 24%;
+  line-gap-override: 0%;
+}
+
+:root {
+  color-scheme: dark;
+
+  --bg: #0a0b0e;
+  --surface-1: #101217;
+  --surface-2: #161920;
+  --surface-3: #1d2129;
+  --border: #262a33;
+  --border-strong: #353a45;
+
+  --text: #f2f4f8;
+  --text-muted: #a3a9b8;
+  --text-faint: #6b7280;
+  --accent: #2f6bff;
+  --accent-hover: #4d80ff;
+  --cyan: #2fd6e8;
+  --success: #3dd68c;
+  --error: #ff5c5c;
+
+  --font-sans: "Geist", "Geist Fallback", Inter, system-ui, -apple-system, sans-serif;
+  --font-mono: "Geist Mono", "Geist Mono Fallback", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  --fs-display: clamp(2.5rem, 4.5vw + 1rem, 4rem);
+  --fs-h2: clamp(1.875rem, 2.5vw + 1rem, 2.5rem);
+  --fs-h3: clamp(1.25rem, 1.2vw + 0.85rem, 1.5rem);
+  --fs-lead: clamp(1.0625rem, 0.4vw + 0.95rem, 1.125rem);
+  --fs-body: 1rem;
+  --fs-label: 0.75rem;
+  --fs-code: clamp(0.8125rem, 0.3vw + 0.75rem, 0.875rem);
+
+  --s-1: 4px;
+  --s-2: 8px;
+  --s-3: 12px;
+  --s-4: 16px;
+  --s-5: 24px;
+  --s-6: 32px;
+  --s-7: 48px;
+  --s-8: 64px;
+  --s-9: 96px;
+  --s-10: 128px;
+
+  --container: 1200px;
+  --gutter: 16px;
+  --section-pad: clamp(4rem, 8vw, 6rem);
+
+  --radius-cell: 2px;
+  --radius-control: 4px;
+
+  --dur-fast: 120ms;
+  --dur-base: 200ms;
+  --dur-slow: 400ms;
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+
+  --specular: inset 0 1px 0 rgba(255, 255, 255, 0.06);
+  --blueprint: rgba(38, 42, 51, 0.3);
+}
+@media (min-width: 640px) {
+  :root { --gutter: 24px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --dur-fast: 0ms;
+    --dur-base: 0ms;
+    --dur-slow: 0ms;
+  }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    animation-delay: 0ms !important;
+    transition-duration: 0ms !important;
+    scroll-behavior: auto !important;
+  }
+}

@@ -1,0 +1,87 @@
+[
+  {
+    "id": "discover",
+    "index": "01",
+    "name": "Discover",
+    "duration": "1 to 2 weeks",
+    "does": [
+      "Interview the people who own the problem and the people who feel it",
+      "Audit existing data, documents, systems and any prototype",
+      "Define what correct looks like, with real examples, before any model is chosen"
+    ],
+    "clientGets": [
+      "A written problem statement and success criteria",
+      "A risk register covering data, cost, latency and compliance",
+      "A go or no-go recommendation on whether AI is the right tool"
+    ],
+    "exitGate": "Success criteria signed off and a first evaluation set of real examples exists."
+  },
+  {
+    "id": "design",
+    "index": "02",
+    "name": "Design",
+    "duration": "1 to 2 weeks",
+    "does": [
+      "Design the system architecture, data flow and failure modes",
+      "Choose models, retrieval and orchestration patterns against the evaluation set",
+      "Prototype the riskiest path end to end, not the easiest"
+    ],
+    "clientGets": [
+      "Architecture document with diagrams and trade-offs",
+      "A working thin slice proving the hard part",
+      "A build plan with weekly milestones and a cost model"
+    ],
+    "exitGate": "The thin slice passes the evaluation set at an agreed threshold."
+  },
+  {
+    "id": "build",
+    "index": "03",
+    "name": "Build",
+    "duration": "3 to 6 weeks",
+    "does": [
+      "Engineer the production system: application, pipelines, integrations, infrastructure",
+      "Add tracing, cost ceilings, retries and fallbacks from the first commit",
+      "Demo working software every week against real data"
+    ],
+    "clientGets": [
+      "A weekly demo and a deployed staging environment",
+      "A clean repository with tests, CI and infrastructure as code",
+      "Documentation written as the system is built, not after"
+    ],
+    "exitGate": "Feature complete on staging with the regression suite green in CI."
+  },
+  {
+    "id": "evaluate",
+    "index": "04",
+    "name": "Evaluate",
+    "duration": "1 to 2 weeks",
+    "does": [
+      "Run the full evaluation suite, load tests and adversarial cases",
+      "Review traces with your team and fix what the numbers surface",
+      "Set production alerts for quality, latency and spend"
+    ],
+    "clientGets": [
+      "An evaluation report with pass rates per category",
+      "Dashboards for quality, latency and cost per feature",
+      "A launch checklist and rollback plan"
+    ],
+    "exitGate": "Agreed quality threshold met and alerts firing correctly in staging."
+  },
+  {
+    "id": "operate",
+    "index": "05",
+    "name": "Operate",
+    "duration": "Handover or retained",
+    "does": [
+      "Ship to production and watch the first weeks of real traffic",
+      "Hand over to your engineers with pairing sessions and runbooks",
+      "Or continue on a retained cadence to extend and improve the system"
+    ],
+    "clientGets": [
+      "A production system your team can own and change",
+      "Runbooks, on-call notes and a prioritised backlog",
+      "An optional fractional engineering partnership"
+    ],
+    "exitGate": "Your team ships a change to the system without us."
+  }
+]

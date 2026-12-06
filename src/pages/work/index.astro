@@ -1,0 +1,33 @@
+---
+import { getCollection } from "astro:content";
+import Base from "../../layouts/Base.astro";
+import site from "../../content/site.json";
+import SectionLabel from "../../components/ui/SectionLabel.astro";
+import CaseStudyCard from "../../components/CaseStudyCard.astro";
+import CTABand from "../../components/CTABand.astro";
+const work = (await getCollection("work")).sort((a, b) => a.data.order - b.data.order);
+const jsonLd = { "@context": "https://schema.org", "@type": "BreadcrumbList", itemListElement: [
+  { "@type": "ListItem", position: 1, name: "Home", item: site.url + "/" },
+  { "@type": "ListItem", position: 2, name: "Work", item: site.url + "/work" },
+] };
+---
+<Base title="Case studies — Agentik" description="Engineering teardowns of AI systems we have built: agent trace replay, grounded authoring agents and enterprise RAG with access control and evaluation." path="/work" ogSlug="work" jsonLd={jsonLd}>
+  <section class="section divider-b">
+    <div class="container">
+      <div class="section-head">
+        <SectionLabel index="Work" label="Case studies" />
+        <h1 class="h1 reveal">Systems, taken apart</h1>
+        <p class="lead reveal">Each case study is an engineering teardown: the operational problem, the architecture, three trade-offs we had to make, how we evaluated it and what we learned. These are internal lab builds; client work appears only with written approval.</p>
+      </div>
+      <div class="matrix work-grid">
+        {work.map((w, i) => <CaseStudyCard entry={w} index={`0${i + 1}`} />)}
+      </div>
+    </div>
+  </section>
+  <CTABand index="02" heading="Have a similar system to build or fix?" location="work_cta" />
+</Base>
+
+<style>
+  .work-grid { grid-template-columns: 1fr; }
+  @media (min-width: 1024px) { .work-grid { grid-template-columns: repeat(3, 1fr); } }
+</style>

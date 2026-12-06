@@ -1,0 +1,42 @@
+---
+/* Mobile-only bottom CTA bar. Appears after the hero CTA leaves the viewport,
+   hides whenever a [data-cta-zone] element (final CTA, contact form) is visible. */
+---
+<div id="sticky-bar" class="sticky-bar only-mobile" aria-hidden="true">
+  <a href="/contact" class="btn btn-primary btn-lg" data-track="cta_click" data-location="sticky_bar" tabindex="-1">
+    Discuss your project
+    <svg class="arrow" width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+  </a>
+</div>
+
+<script>
+  const bar = document.getElementById("sticky-bar");
+  const hero = document.querySelector("[data-hero-cta]");
+  const zones = document.querySelectorAll("[data-cta-zone]");
+  if (bar && hero && "IntersectionObserver" in window) {
+    let heroOut = false;
+    let zoneIn = false;
+    const link = bar.querySelector("a")!;
+    const update = () => {
+      const show = heroOut && !zoneIn;
+      bar.classList.toggle("show", show);
+      bar.setAttribute("aria-hidden", String(!show));
+      link.tabIndex = show ? 0 : -1;
+    };
+    new IntersectionObserver(([e]) => { heroOut = !e.isIntersecting && e.boundingClientRect.top < 0; update(); }).observe(hero);
+    const zo = new IntersectionObserver((es) => { zoneIn = es.some((e) => e.isIntersecting); update(); }, { threshold: 0.1 });
+    zones.forEach((z) => zo.observe(z));
+  }
+</script>
+
+<style>
+  .sticky-bar {
+    position: fixed; left: 0; right: 0; bottom: 0; z-index: 40;
+    padding: var(--s-3) var(--gutter) calc(var(--s-3) + env(safe-area-inset-bottom));
+    background: rgba(16, 18, 23, 0.88); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+    border-top: 1px solid var(--border);
+    transform: translateY(100%); transition: transform var(--dur-base) var(--ease-in-out);
+  }
+  .sticky-bar.show { transform: none; }
+  .sticky-bar .btn { width: 100%; }
+</style>

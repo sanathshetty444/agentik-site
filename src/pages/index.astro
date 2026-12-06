@@ -1,0 +1,46 @@
+---
+import Base from "../layouts/Base.astro";
+import site from "../content/site.json";
+import Hero from "../sections/Hero.astro";
+import ServicesOverview from "../sections/ServicesOverview.astro";
+import Process from "../sections/Process.astro";
+import SelectedWork from "../sections/SelectedWork.astro";
+import WhyAgentik from "../sections/WhyAgentik.astro";
+import Engagements from "../sections/Engagements.astro";
+import InsightsPreview from "../sections/InsightsPreview.astro";
+import CTABand from "../components/CTABand.astro";
+
+const jsonLd = [
+  {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    name: "Agentik",
+    url: site.url,
+    logo: `${site.url}/og/default.png`,
+    email: site.email,
+    founder: { "@type": "Person", name: site.founder },
+    address: { "@type": "PostalAddress", addressCountry: "IN" },
+    sameAs: [site.linkedinUrl, site.githubUrl],
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "ProfessionalService",
+    name: "Agentik — AI engineering studio",
+    url: site.url,
+    description: site.description,
+    areaServed: "Worldwide",
+    founder: { "@type": "Person", name: site.founder },
+    serviceType: ["AI product engineering", "Intelligent workflow automation", "AI infrastructure and knowledge systems", "Product and platform engineering"],
+  },
+];
+---
+<Base title="Agentik — AI engineering studio" description="Founder-led AI engineering studio in India. We build LLM products, automate workflows and ship production RAG and agent systems for ambitious teams." path="/" ogSlug="default" jsonLd={jsonLd}>
+  <Hero />
+  <ServicesOverview />
+  <Process />
+  <SelectedWork />
+  <WhyAgentik />
+  <Engagements />
+  <InsightsPreview />
+  <CTABand />
+</Base>
