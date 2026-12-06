@@ -17,7 +17,7 @@ const founder = {
   jobTitle: "Founder & Principal AI Systems Engineer",
   url: `${site.url}/about/`,
   worksFor: { "@id": `${site.url}/#organization` },
-  sameAs: [site.linkedinUrl, site.githubUrl],
+  sameAs: [site.linkedinUrl],
 };
 const knowsAbout = ["Retrieval-Augmented Generation", "AI Agent Architecture", "LLM Evaluation and Observability", "Intelligent Workflow Automation", "Multi-Model Orchestration", "Distributed Backend Engineering"];
 const address = { "@type": "PostalAddress", addressLocality: "Mumbai", addressRegion: "Maharashtra", addressCountry: "IN" };
@@ -36,7 +36,8 @@ const jsonLd = [
     address,
     areaServed: "Worldwide",
     knowsAbout,
-    sameAs: [site.linkedinUrl, site.githubUrl],
+    // Organization sameAs is intentionally empty until an Agentik LinkedIn Company Page exists;
+    // the founder's personal profile belongs on the Person entity, not the organisation.
   },
   {
     "@context": "https://schema.org",

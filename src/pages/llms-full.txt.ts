@@ -102,7 +102,7 @@ export const GET: APIRoute = async () => {
     );
   }
 
-  out.push(`---`, ``, `## Contact`, ``, `- Email: ${site.email}`, `- Discovery call: ${site.bookingUrl}`, `- LinkedIn: ${site.linkedinUrl}`, `- GitHub: ${site.githubUrl}`, `- Privacy policy: ${u("/privacy/")}`, ``);
+  out.push(`---`, ``, `## Contact`, ``, `- Email: ${site.email}`, `- Discovery call: ${site.bookingUrl}`, `- LinkedIn: ${site.linkedinUrl}`, `- Privacy policy: ${u("/privacy/")}`, ``);
 
   return new Response(out.join("\n"), { headers: { "Content-Type": "text/plain; charset=utf-8" } });
 };

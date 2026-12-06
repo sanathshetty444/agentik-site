@@ -42,7 +42,6 @@ export const GET: APIRoute = async () => {
     `- Email: ${site.email}`,
     `- Book a discovery call: ${site.bookingUrl}`,
     `- LinkedIn: ${site.linkedinUrl}`,
-    `- GitHub: ${site.githubUrl}`,
     `- Location: ${site.location}`,
     ``,
     `## Optional`,
