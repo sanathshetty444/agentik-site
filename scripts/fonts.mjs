@@ -1,4 +1,5 @@
-import { copyFileSync, statSync } from "node:fs";
+import { copyFileSync, statSync, mkdirSync } from "node:fs";
+mkdirSync("public/fonts", { recursive: true });
 const pairs = [
   ["node_modules/@fontsource-variable/geist/files/geist-latin-wght-normal.woff2", "public/fonts/Geist-Variable.woff2"],
   ["node_modules/@fontsource-variable/geist-mono/files/geist-mono-latin-wght-normal.woff2", "public/fonts/GeistMono-Variable.woff2"],
