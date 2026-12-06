@@ -4,13 +4,14 @@ import ArchGlyph from "./ArchGlyph.astro";
 interface Props { entry: CollectionEntry<"work">; featured?: boolean; index?: string }
 const { entry, featured = false, index } = Astro.props;
 const d = entry.data;
-const id = entry.id as "agentic-trace-replayer" | "ai-authoring-agent" | "enterprise-knowledge-assistant";
+const id = entry.id;
+const statusLabel = { internal: "Lab · Internal build", anonymised: "Client work · Anonymised", client: "Client work" }[d.status];
 ---
 <article class:list={["cs-card cell", { featured }]}>
   <a href={`/work/${entry.id}`} class="cs-link" data-track="case_study_view" data-location="card" aria-label={`${d.title}: read the case study`}></a>
   <div class="cs-body">
     <div class="sr-row">
-      <span class="chip chip-lab">Lab · Internal build</span>
+      <span class:list={["chip", "chip-lab", `chip-${d.status}`]}>{statusLabel}</span>
       {index && <span class="label">{index}</span>}
     </div>
     <h3 class="h3 cs-title" style={`view-transition-name: cs-${entry.id}`}>{d.title}</h3>

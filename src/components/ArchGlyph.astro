@@ -1,14 +1,127 @@
 ---
 /* Architectural blueprints per case study. Compact 280x120 on cards; detailed on the case study page.
    Monochrome at rest; the primary path turns cyan when the parent .cs-card is hovered or focused. */
-interface Props { id: "agentic-trace-replayer" | "ai-authoring-agent" | "enterprise-knowledge-assistant"; detailed?: boolean; class?: string }
-const { id, detailed = false, class: cls = "" } = Astro.props;
-const titles: Record<Props["id"], string> = {
+interface Props { id: string; detailed?: boolean; class?: string }
+const { id, detailed: wantDetailed = false, class: cls = "" } = Astro.props;
+const titles: Record<string, string> = {
   "agentic-trace-replayer": "Event-sourced trace timeline with a forked replay branch, mocked tool stub and assertion gate",
   "ai-authoring-agent": "Source corpus to planner, grounded drafter, citation verifier and a human approval gate",
   "enterprise-knowledge-assistant": "ACL-tagged documents through a chunker, hybrid index, cross-encoder reranker and grounded answer",
+  "hvac-fault-diagnosis-assistant": "Telemetry and equipment manuals feed a diagnosis assistant that ranks faults and gates low-confidence cases to a senior technician",
+  "fintech-document-extraction-audit-trail": "Documents through layout-aware extraction with per-field confidence, a review queue and an audit trail",
+  "ecommerce-catalogue-attribute-normalisation": "Raw SKUs through an LLM normaliser and fine-tuned classifiers, duplicate detection and a clean catalogue",
+  "solar-proposal-generation": "Roof imagery and consumption data through a deterministic calculation engine, an LLM drafter and human approval",
+  "multi-outlet-operations-brief": "Reviews, tickets and POS data from many outlets classified, aggregated and turned into a weekly brief with human review",
+  "llm-feature-evaluation-harness": "Recorded sessions replayed through scorers and a CI gate, with a distilled model behind a router",
 };
+// Only the three lab builds have a bespoke large schematic; the others show their compact blueprint framed.
+const hasDetailed = ["agentic-trace-replayer", "ai-authoring-agent", "enterprise-knowledge-assistant"].includes(id);
+const detailed = wantDetailed && hasDetailed;
+const framed = wantDetailed && !hasDetailed;
 ---
+{!detailed && id === "hvac-fault-diagnosis-assistant" && (
+  <svg class:list={["glyph", { framed }, cls]} viewBox="0 0 280 120" role="img" aria-label={titles[id]}>
+    <path class="path" d="M58 44 H86 M58 78 H86 M126 60 H142 M182 60 H198" />
+    <g class="nodes">
+      <rect x="14" y="30" width="44" height="28" class="node" /><path d="M20 50 l6 -8 l5 5 l6 -12 l5 9 l6 -4 l4 6" class="lines" />
+      <rect x="14" y="64" width="44" height="28" class="node" /><path d="M21 72 h30 M21 78 h30 M21 84 h18" class="lines" />
+      <rect x="86" y="44" width="40" height="32" class="node" />
+      <rect x="142" y="36" width="40" height="48" class="node" /><path d="M149 48 h26 M149 60 h20 M149 72 h14" class="lines" />
+      <path d="M212 46 l14 14 l-14 14 l-14 -14 z" class="node accent-node" />
+      <path class="path" d="M226 60 H266" /><rect x="244" y="48" width="22" height="24" class="node" />
+    </g>
+    <g class="lbls">
+      <text x="36" y="24" text-anchor="middle">telemetry</text><text x="36" y="104" text-anchor="middle">manuals</text>
+      <text x="106" y="34" text-anchor="middle">retrieve</text><text x="162" y="98" text-anchor="middle">ranked faults</text>
+      <text x="212" y="34" text-anchor="middle">confidence</text><text x="255" y="86" text-anchor="middle">senior</text>
+    </g>
+  </svg>
+)}
+{!detailed && id === "fintech-document-extraction-audit-trail" && (
+  <svg class:list={["glyph", { framed }, cls]} viewBox="0 0 280 120" role="img" aria-label={titles[id]}>
+    <path class="path" d="M54 60 H70 M110 60 H126 M166 60 H182 M222 60 H238" />
+    <g class="nodes">
+      <rect x="18" y="36" width="36" height="48" class="node" /><rect x="24" y="44" width="14" height="6" class="lines" /><rect x="24" y="56" width="24" height="6" class="lines" /><rect x="24" y="68" width="18" height="6" class="lines" />
+      <rect x="70" y="44" width="40" height="32" class="node" />
+      <rect x="126" y="40" width="40" height="40" class="node" /><path d="M132 50 h20 M132 60 h28 M132 70 h12" class="lines" /><path d="M156 48 h6 M162 58 h0 M148 68 h12" class="lines accent-line" />
+      <path d="M202 46 l14 14 l-14 14 l-14 -14 z" class="node accent-node" />
+      <rect x="238" y="44" width="28" height="32" class="node" /><path d="M243 52 h18 M243 60 h18 M243 68 h18" class="lines" />
+    </g>
+    <g class="lbls">
+      <text x="36" y="26" text-anchor="middle">documents</text><text x="90" y="34" text-anchor="middle">layout extract</text>
+      <text x="146" y="96" text-anchor="middle">fields + conf</text><text x="202" y="34" text-anchor="middle">review</text><text x="252" y="92" text-anchor="middle">audit log</text>
+    </g>
+  </svg>
+)}
+{!detailed && id === "ecommerce-catalogue-attribute-normalisation" && (
+  <svg class:list={["glyph", { framed }, cls]} viewBox="0 0 280 120" role="img" aria-label={titles[id]}>
+    <path class="path" d="M60 60 H80 M120 48 H140 M120 72 H140 M180 60 H200" />
+    <g class="nodes">
+      <rect x="14" y="34" width="12" height="12" class="node" /><rect x="30" y="52" width="12" height="12" class="node" /><rect x="18" y="70" width="12" height="12" class="node" /><rect x="44" y="40" width="12" height="12" class="node" /><rect x="46" y="66" width="12" height="12" class="node" />
+      <rect x="80" y="40" width="40" height="40" class="node" /><path d="M80 60 H120" class="lines" />
+      <rect x="140" y="40" width="40" height="40" class="node" /><circle cx="152" cy="52" r="4" class="lines" /><circle cx="166" cy="52" r="4" class="lines" /><path d="M156 52 h6" class="lines accent-line" /><circle cx="160" cy="68" r="4" class="lines" />
+      <g class="accent-node"><rect x="200" y="36" width="14" height="14" class="node" /><rect x="218" y="36" width="14" height="14" class="node" /><rect x="236" y="36" width="14" height="14" class="node" /><rect x="200" y="54" width="14" height="14" class="node" /><rect x="218" y="54" width="14" height="14" class="node" /><rect x="236" y="54" width="14" height="14" class="node" /><rect x="200" y="72" width="14" height="14" class="node" /><rect x="218" y="72" width="14" height="14" class="node" /></g>
+    </g>
+    <g class="lbls">
+      <text x="36" y="100" text-anchor="middle">raw SKUs</text><text x="100" y="30" text-anchor="middle">llm</text><text x="100" y="96" text-anchor="middle">classifier</text>
+      <text x="160" y="96" text-anchor="middle">dedupe</text><text x="225" y="104" text-anchor="middle">clean catalogue</text>
+    </g>
+  </svg>
+)}
+{!detailed && id === "solar-proposal-generation" && (
+  <svg class:list={["glyph", { framed }, cls]} viewBox="0 0 280 120" role="img" aria-label={titles[id]}>
+    <path class="path" d="M60 46 H80 M60 78 H80 M120 60 H140 M180 60 H196 M226 60 H246" />
+    <g class="nodes">
+      <path d="M16 54 l22 -18 l22 18 v6 h-44 z" class="node" /><path d="M24 50 h28 M26 46 h24 M30 42 h16" class="lines" />
+      <rect x="18" y="68" width="42" height="22" class="node" /><path d="M24 86 v-8 M31 86 v-12 M38 86 v-6 M45 86 v-14 M52 86 v-10" class="lines" />
+      <rect x="80" y="40" width="40" height="40" class="node" /><path d="M88 52 h24 M88 60 h24 M88 68 h16" class="lines" /><text x="100" y="35" text-anchor="middle" class="tiny">rules</text>
+      <rect x="140" y="44" width="40" height="32" class="node" /><path d="M147 54 h26 M147 60 h26 M147 66 h18" class="lines" />
+      <path d="M211 46 l14 14 l-14 14 l-14 -14 z" class="node accent-node" />
+      <rect x="246" y="42" width="24" height="36" class="node accent-node" /><path d="M251 50 h14 M251 58 h14 M251 66 h8" class="lines" />
+    </g>
+    <g class="lbls">
+      <text x="38" y="30" text-anchor="middle">roof</text><text x="38" y="104" text-anchor="middle">usage</text>
+      <text x="100" y="96" text-anchor="middle">calc engine</text><text x="160" y="92" text-anchor="middle">llm draft</text>
+      <text x="211" y="34" text-anchor="middle">approve</text><text x="258" y="94" text-anchor="middle">proposal</text>
+    </g>
+  </svg>
+)}
+{!detailed && id === "multi-outlet-operations-brief" && (
+  <svg class:list={["glyph", { framed }, cls]} viewBox="0 0 280 120" role="img" aria-label={titles[id]}>
+    <path class="path" d="M58 40 H76 V60 M58 60 H76 M58 80 H76 V60 M76 60 H88 M128 60 H146 M186 60 H206" />
+    <path class="path dashed" d="M166 80 V100 H216 V80" />
+    <g class="nodes">
+      <rect x="16" y="30" width="42" height="20" class="node" /><rect x="16" y="50" width="42" height="20" class="node" /><rect x="16" y="70" width="42" height="20" class="node" />
+      <rect x="88" y="44" width="40" height="32" class="node" /><path d="M95 54 h10 M95 60 h26 M95 66 h18" class="lines" />
+      <rect x="146" y="44" width="40" height="32" class="node" /><path d="M153 68 v-8 M160 68 v-14 M167 68 v-10 M174 68 v-16" class="lines" />
+      <rect x="206" y="40" width="30" height="40" class="node accent-node" /><path d="M212 50 h18 M212 58 h18 M212 66 h12" class="lines" />
+      <path d="M216 72 l8 8 l-8 8 l-8 -8 z" class="node accent-node" />
+    </g>
+    <g class="lbls">
+      <text x="37" y="22" text-anchor="middle">outlets</text><text x="108" y="92" text-anchor="middle">classify</text>
+      <text x="166" y="92" text-anchor="middle">aggregate</text><text x="221" y="30" text-anchor="middle">weekly brief</text><text x="248" y="112" text-anchor="middle">reply review</text>
+    </g>
+  </svg>
+)}
+{!detailed && id === "llm-feature-evaluation-harness" && (
+  <svg class:list={["glyph", { framed }, cls]} viewBox="0 0 280 120" role="img" aria-label={titles[id]}>
+    <path class="path" d="M54 44 H72 M112 44 H130 M170 44 H188 M216 44 H236" />
+    <path class="path dashed" d="M92 60 V92 H150" />
+    <g class="nodes">
+      <rect x="14" y="30" width="40" height="28" class="node" /><path d="M20 38 h28 M20 44 h20 M20 50 h24" class="lines" />
+      <rect x="72" y="30" width="40" height="28" class="node" /><path d="M80 44 h24 M98 40 l6 4 l-6 4" class="lines" />
+      <rect x="130" y="24" width="40" height="18" class="node" /><rect x="130" y="46" width="40" height="18" class="node" />
+      <path d="M202 30 l14 14 l-14 14 l-14 -14 z" class="node accent-node" />
+      <rect x="236" y="30" width="30" height="28" class="node accent-node" />
+      <rect x="150" y="80" width="30" height="22" class="node" /><rect x="186" y="84" width="20" height="14" class="node" /><path class="path" d="M180 91 H186" />
+    </g>
+    <g class="lbls">
+      <text x="34" y="22" text-anchor="middle">sessions</text><text x="92" y="22" text-anchor="middle">replay</text>
+      <text x="150" y="20" text-anchor="middle">checks + judge</text><text x="202" y="70" text-anchor="middle">ci gate</text><text x="251" y="22" text-anchor="middle">ship</text>
+      <text x="165" y="114" text-anchor="middle">distilled</text><text x="196" y="78" text-anchor="middle">router</text>
+    </g>
+  </svg>
+)}
 {!detailed && id === "agentic-trace-replayer" && (
   <svg class:list={["glyph", cls]} viewBox="0 0 280 120" role="img" aria-label={titles[id]}>
     <path class="path" d="M20 40 H260" />
@@ -107,6 +220,9 @@ const titles: Record<Props["id"], string> = {
 <style>
   .glyph { width: 100%; height: auto; font-family: var(--font-mono); font-size: 9px; }
   .glyph.detailed { font-size: 11px; }
+  .glyph.framed { max-width: 640px; margin-inline: auto; font-size: 7.5px; padding: var(--s-4) 0; }
+  .glyph .tiny { font-size: 7px; }
+  .accent-line { stroke: var(--cyan); opacity: 0.7; }
   .glyph text { fill: var(--text-faint); letter-spacing: 0.04em; }
   .glyph .title { fill: var(--text-faint); font-size: 10px; letter-spacing: 0.1em; }
   .glyph .in { fill: var(--text-muted); }

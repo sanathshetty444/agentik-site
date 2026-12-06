@@ -5,7 +5,7 @@ problem: "Model-written documentation read well but could not be trusted, so eve
 stack: ["TypeScript", "Node.js", "Postgres + pgvector", "Server-sent events", "Multi-model routing"]
 pattern: "Planner, grounded drafter, verifier, human gate"
 status: "internal"
-order: 2
+order: 8
 ---
 
 ## The operational problem

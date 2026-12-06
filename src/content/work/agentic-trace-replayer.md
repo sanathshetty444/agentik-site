@@ -5,7 +5,7 @@ problem: "A failing agent run could not be reproduced, so bugs were argued about
 stack: ["TypeScript", "Postgres", "OpenTelemetry", "Vitest", "GitHub Actions"]
 pattern: "Event-sourced replay harness"
 status: "internal"
-order: 1
+order: 7
 ---
 
 ## The operational problem

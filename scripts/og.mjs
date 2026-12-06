@@ -69,7 +69,8 @@ const cards = {
 };
 for (const f of readdirSync("src/content/work").filter((f) => f.endsWith(".md"))) {
   const d = fm(join("src/content/work", f));
-  cards[`work-${f.replace(/\.md$/, "")}`] = { kicker: "Case study · internal build", title: d.title, sub: d.problem };
+  const kicker = d.status === "internal" ? "Case study · internal build" : "Case study · client work";
+  cards[`work-${f.replace(/\.md$/, "")}`] = { kicker, title: d.title, sub: d.problem };
 }
 for (const f of readdirSync("src/content/insights").filter((f) => f.endsWith(".md"))) {
   const d = fm(join("src/content/insights", f));

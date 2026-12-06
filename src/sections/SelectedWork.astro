@@ -9,7 +9,7 @@ const work = (await getCollection("work")).sort((a, b) => a.data.order - b.data.
     <div class="section-head">
       <SectionLabel index="04" label="Selected work" />
       <h2 id="work-heading" class="h2 reveal">Systems we have built and taken apart</h2>
-      <p class="lead reveal">Internal lab builds, documented as engineering teardowns: the problem, the architecture, the trade-offs and what we would change. Client work appears here only with approval.</p>
+      <p class="lead reveal">Engineering teardowns of systems we have shipped across HVAC, fintech, e-commerce, solar, multi-outlet operations and SaaS: the problem, the architecture, the trade-offs and what we would change. Client work is anonymised.</p>
     </div>
     <div class="matrix work-grid">
       {work.map((w, i) => <CaseStudyCard entry={w} featured={i === 0} index={`0${i + 1}`} />)}

@@ -5,7 +5,7 @@ problem: "Staff could not find answers across thousands of internal documents, a
 stack: ["Python", "Postgres + pgvector", "BM25", "Cross-encoder reranker", "FastAPI"]
 pattern: "ACL-filtered hybrid RAG with reranking"
 status: "internal"
-order: 3
+order: 9
 ---
 
 ## The operational problem

@@ -14,7 +14,9 @@ export async function getStaticPaths() {
 const { entry } = Astro.props;
 const { Content } = await render(entry);
 const d = entry.data;
-const id = entry.id as "agentic-trace-replayer" | "ai-authoring-agent" | "enterprise-knowledge-assistant";
+const id = entry.id;
+const statusLabel = { internal: "Lab · Internal build", anonymised: "Client work · Anonymised", client: "Client work" }[d.status];
+const statusText = { internal: "Internal build", anonymised: "Client engagement, anonymised", client: "Client engagement" }[d.status];
 const related = (await getCollection("insights")).filter((p) => p.data.work === entry.id).slice(0, 2);
 const jsonLd = { "@context": "https://schema.org", "@type": "BreadcrumbList", itemListElement: [
   { "@type": "ListItem", position: 1, name: "Home", item: site.url + "/" },
@@ -30,7 +32,7 @@ const title = `${d.title} — Agentik`;
         <nav class="crumbs label" aria-label="Breadcrumb"><a href="/work">Work</a><span aria-hidden="true"> / </span><span>{entry.id}</span></nav>
         <div class="cs-head-grid">
           <div class="stack-4">
-            <span class="chip chip-lab">Lab · Internal build</span>
+            <span class:list={["chip", "chip-lab", `chip-${d.status}`]}>{statusLabel}</span>
             <h1 class="h1" style={`view-transition-name: cs-${entry.id}`}>{d.title}</h1>
             <p class="lead">{d.summary}</p>
           </div>
@@ -45,7 +47,7 @@ const title = `${d.title} — Agentik`;
     <div class="container cs-layout section">
       <aside class="cs-side">
         <dl class="kv">
-          <dt>Status</dt><dd>Internal build</dd>
+          <dt>Status</dt><dd>{statusText}</dd>
           <dt>Pattern</dt><dd>{d.pattern}</dd>
           <dt>Stack</dt><dd><div class="chips">{d.stack.map((s) => <span class="chip">{s}</span>)}</div></dd>
         </dl>

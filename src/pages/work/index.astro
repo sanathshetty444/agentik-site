@@ -17,7 +17,7 @@ const jsonLd = { "@context": "https://schema.org", "@type": "BreadcrumbList", it
       <div class="section-head">
         <SectionLabel index="Work" label="Case studies" />
         <h1 class="h1 reveal">Systems, taken apart</h1>
-        <p class="lead reveal">Each case study is an engineering teardown: the operational problem, the architecture, three trade-offs we had to make, how we evaluated it and what we learned. These are internal lab builds; client work appears only with written approval.</p>
+        <p class="lead reveal">Each case study is an engineering teardown: the operational problem, the architecture, three trade-offs we had to make, how we evaluated it and what we learned. Client engagements are anonymised and carry no outcome figures unless the client has approved them; the lab builds are our own systems.</p>
       </div>
       <div class="matrix work-grid">
         {work.map((w, i) => <CaseStudyCard entry={w} index={`0${i + 1}`} />)}
