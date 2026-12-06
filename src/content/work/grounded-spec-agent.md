@@ -1,5 +1,5 @@
 ---
-title: "AI authoring agent"
+title: "Grounded technical specification agent"
 summary: "Long-form writing from a model is fluent and often wrong. We built a pipeline where every sentence links to a source and a person approves."
 problem: "Model-written documentation read well but could not be trusted, so every draft was rewritten by hand."
 stack: ["TypeScript", "Node.js", "Postgres + pgvector", "Server-sent events", "Multi-model routing"]

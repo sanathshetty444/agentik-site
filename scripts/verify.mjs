@@ -20,7 +20,8 @@ const walk = (dir, out = []) => {
 };
 if (!existsSync(DIST)) { console.error("dist/ missing — run npm run build first"); process.exit(1); }
 const files = walk(DIST);
-const html = files.filter((f) => f.endsWith(".html"));
+// Astro emits meta-refresh stubs for configured redirects; they are not pages and are skipped.
+const html = files.filter((f) => f.endsWith(".html") && !/http-equiv="refresh"/i.test(readFileSync(f, "utf8")));
 const css = files.filter((f) => f.endsWith(".css"));
 
 // 1. Routes

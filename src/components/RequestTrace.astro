@@ -91,7 +91,7 @@ const barX = 300, barW = 184;
   .grid { stroke: var(--border); stroke-width: 1; stroke-dasharray: 2 4; }
   .tick { fill: var(--text-faint); font-size: 9px; }
   .conn { stroke: var(--border-strong); stroke-width: 1.5; fill: none; }
-  .box { fill: var(--surface-2); stroke: var(--border-strong); stroke-width: 1; }
+  .box { fill: var(--surface-1); stroke: var(--border-strong); stroke-width: 1; }
   .idx { fill: var(--text-faint); font-size: 10px; font-weight: 500; }
   .lbl { fill: var(--text); font-size: 10.5px; font-weight: 500; letter-spacing: 0.06em; }
   .meta { fill: var(--text-muted); font-size: 9px; }
@@ -105,7 +105,7 @@ const barX = 300, barW = 184;
   .play .bar { animation: grow 0.5s var(--ease-out) both; animation-delay: calc(var(--i) * 0.28s + 0.1s); }
   .play .packet { animation: run 1.4s var(--ease-out) both; }
   .play .box { animation: edge 0.6s var(--ease-out) both; animation-delay: calc(var(--i) * 0.28s); }
-  @keyframes lit { from { opacity: 0.3; } to { opacity: 1; } }
+  @keyframes lit { from { opacity: 0.55; } to { opacity: 1; } }
   @keyframes grow { from { transform: scaleX(0); } to { transform: scaleX(1); } }
   @keyframes edge { 0% { stroke: var(--border-strong); } 40% { stroke: var(--cyan); } 100% { stroke: var(--border-strong); } }
   @keyframes run { 0% { stroke-dashoffset: 1; opacity: 1; } 85% { stroke-dashoffset: 0; opacity: 1; } 100% { stroke-dashoffset: 0; opacity: 0; } }

@@ -2,7 +2,10 @@
 import { getCollection } from "astro:content";
 import SectionLabel from "../components/ui/SectionLabel.astro";
 import CaseStudyCard from "../components/CaseStudyCard.astro";
-const work = (await getCollection("work")).sort((a, b) => a.data.order - b.data.order);
+/* Four curated studies: cards 1 and 4 span two columns, so the 3-column grid fills as 2+1 / 1+2. */
+const curated = ["hvac-fault-diagnosis-assistant", "fintech-document-extraction-audit-trail", "ecommerce-catalogue-attribute-normalisation", "llm-feature-evaluation-harness"];
+const all = await getCollection("work");
+const work = curated.map((id) => all.find((w) => w.id === id)).filter((w): w is NonNullable<typeof w> => Boolean(w));
 ---
 <section id="work" class="section divider" aria-labelledby="work-heading">
   <div class="container">
@@ -12,15 +15,15 @@ const work = (await getCollection("work")).sort((a, b) => a.data.order - b.data.
       <p class="lead reveal">Engineering teardowns of systems we have shipped across HVAC, fintech, e-commerce, solar, multi-outlet operations and SaaS: the problem, the architecture, the trade-offs and what we would change. Client work is anonymised.</p>
     </div>
     <div class="matrix work-grid">
-      {work.map((w, i) => <CaseStudyCard entry={w} featured={i === 0} index={`0${i + 1}`} />)}
+      {work.map((w, i) => <CaseStudyCard entry={w} featured={i === 0 || i === 3} index={`0${i + 1}`} />)}
     </div>
-    <p class="work-more reveal"><a class="arrow-link" href="/work">All case studies <svg class="arrow" width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a></p>
+    <p class="work-more reveal"><a class="arrow-link" href="/work">All nine case studies <svg class="arrow" width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a></p>
   </div>
 </section>
 
 <style>
   .work-grid { grid-template-columns: 1fr; }
-  @media (min-width: 768px) { .work-grid { grid-template-columns: 1fr 1fr; } .work-grid > :global(.featured) { grid-column: 1 / -1; } }
-  @media (min-width: 1280px) { .work-grid { grid-template-columns: repeat(4, 1fr); } .work-grid > :global(.featured) { grid-column: span 2; } }
+  @media (min-width: 768px) and (max-width: 1023.98px) { .work-grid { grid-template-columns: 1fr 1fr; } .work-grid > :global(.featured) { grid-column: 1 / -1; } }
+  @media (min-width: 1024px) { .work-grid { grid-template-columns: repeat(3, 1fr); } .work-grid > :global(.featured) { grid-column: span 2; } }
   .work-more { margin-top: var(--s-5); }
 </style>

@@ -63,7 +63,7 @@
     "id": "platform-engineering",
     "index": "04",
     "name": "Product and platform engineering",
-    "outcome": "The backend, APIs and cloud foundation that an intelligent product needs to stay fast, cheap and maintainable.",
+    "outcome": "The backend, APIs and cloud foundation that an intelligent product needs to stay fast, cost-efficient and maintainable.",
     "capabilities": ["SaaS backends", "API and distributed systems", "Cloud and performance"],
     "problems": [
       "The product grew faster than its architecture and every release now carries risk.",

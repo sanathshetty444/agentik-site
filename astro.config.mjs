@@ -6,6 +6,7 @@ import sitemap from "@astrojs/sitemap";
 export default defineConfig({
   site: "https://agentik.co.in",
   trailingSlash: "ignore",
+  redirects: { "/work/ai-authoring-agent": "/work/grounded-spec-agent" },
   integrations: [preact({ compat: false }), sitemap()],
   build: { inlineStylesheets: "auto" },
   compressHTML: true,

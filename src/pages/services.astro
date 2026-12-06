@@ -45,19 +45,19 @@ const jsonLd = [
           <div class="chips reveal">{s.data.capabilities.map((c) => <span class="chip">{c}</span>)}</div>
         </div>
         <div class="matrix svc-matrix">
-          <div class="cell reveal">
+          <div class="cell">
             <p class="label">Problems we solve</p>
             <ul class="list">{s.data.problems.map((p) => <li>{p}</li>)}</ul>
           </div>
-          <div class="cell reveal">
+          <div class="cell">
             <p class="label">What you receive</p>
             <ul class="list">{s.data.deliverables.map((p) => <li>{p}</li>)}</ul>
           </div>
-          <div class="cell reveal">
+          <div class="cell">
             <p class="label">Typical stack</p>
             <ul class="list">{s.data.stack.map((p) => <li>{p}</li>)}</ul>
           </div>
-          <div class="cell reveal">
+          <div class="cell">
             <p class="label">Engagement shape</p>
             <p class="muted">{s.data.engagementShape}</p>
             <div><Button href="/contact" variant="secondary" track="cta_click" location={`services_${s.id}`}>Discuss this capability</Button></div>
@@ -67,8 +67,8 @@ const jsonLd = [
     </section>
   ))}
 
-  <Engagements index="05" heading="Engagement models" />
-  <CTABand index="06" location="services_cta" />
+  <Engagements index="05" heading="Three ways to work together" />
+  <CTABand index="06" heading="Which of these problems is yours?" location="services_cta" />
 </Base>
 
 <style>

@@ -1,0 +1,44 @@
+---
+import "../styles/prose.css";
+import Base from "../layouts/Base.astro";
+import site from "../content/site.json";
+import SectionLabel from "../components/ui/SectionLabel.astro";
+const updated = "6 December 2026";
+const mailto = `mailto:${site.email}?subject=${encodeURIComponent("Terms question — Agentik")}`;
+---
+<Base title="Terms of use — Agentik" description="The terms that apply to using the Agentik website, its content and the enquiry and booking tools, and how engagements are separately agreed." path="/terms" ogSlug="default" stickyBar={false}>
+  <section class="section divider-b">
+    <div class="container">
+      <div class="section-head">
+        <SectionLabel index="Legal" label="Terms of use" />
+        <h1 class="h1">Terms of use</h1>
+        <p class="lead">Short, because this is a website rather than a product. Last updated {updated}.</p>
+      </div>
+      <div class="prose">
+        <h2>Using this site</h2>
+        <p>You may read, link to and quote the content on agentik.co.in for any lawful purpose, with attribution. The case studies, essays, diagrams and code samples are the copyright of Agentik unless stated otherwise. Do not republish them in full, scrape the site at volume, or present the content as your own.</p>
+
+        <h2>Content and accuracy</h2>
+        <p>Case studies describe engineering work and are anonymised where they concern clients; they carry no performance claims unless a client has approved them. Essays are our opinion at the time of writing. Nothing on this site is professional advice for your specific situation, and architectures that worked in one context may not in another.</p>
+
+        <h2>Enquiries and discovery calls</h2>
+        <p>Sending an enquiry or booking a discovery call creates no obligation on either side. We aim to reply within one working day but do not guarantee it. Anything you share in an enquiry is treated as confidential and handled as described in the <a href="/privacy">privacy policy</a>.</p>
+
+        <h2>Engagements</h2>
+        <p>Any consulting or engineering work is governed by a separate written agreement that sets out scope, fees, intellectual property, confidentiality and liability. These website terms do not form part of that agreement, and nothing on this site constitutes an offer capable of acceptance.</p>
+
+        <h2>Third-party services and links</h2>
+        <p>The enquiry form, call booking and analytics are provided by third parties named in the privacy policy, each under its own terms. External links are provided for reference; we are not responsible for the content or practices of other sites.</p>
+
+        <h2>Liability</h2>
+        <p>The site is provided as is. To the extent permitted by law, Agentik is not liable for any loss arising from use of the site or reliance on its content. Nothing here limits liability that cannot be limited under applicable law.</p>
+
+        <h2>Governing law</h2>
+        <p>These terms are governed by the laws of India, and the courts of Karnataka have exclusive jurisdiction over any dispute relating to them.</p>
+
+        <h2>Questions</h2>
+        <p>Write to <a href={mailto}>{site.email}</a>.</p>
+      </div>
+    </div>
+  </section>
+</Base>

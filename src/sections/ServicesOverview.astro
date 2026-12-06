@@ -13,7 +13,7 @@ const services = (await getCollection("services")).sort((a, b) => a.data.index.l
     <div class="matrix services-matrix frame">
       <span class="xh"></span>
       {services.map((s) => (
-        <article class="cell is-link reveal">
+        <article class="cell is-link">
           <div class="sr-row">
             <span class="label">{s.data.index}</span>
             <span class="label faint">{s.data.capabilities.length} capabilities</span>

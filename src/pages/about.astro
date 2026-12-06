@@ -25,20 +25,24 @@ const jsonLd = [
   { "@context": "https://schema.org", "@type": "Person", name: site.founder, jobTitle: "Founder and AI systems engineer", worksFor: { "@type": "Organization", name: "Agentik", url: site.url }, url: site.linkedinUrl },
 ];
 ---
-<Base title="About Agentik — founder-led AI engineering" description="Agentik is led by Sanath, an AI systems engineer focused on reliable production software over brittle demos. Principles, method and toolchain." path="/about" ogSlug="about" jsonLd={jsonLd}>
+<Base title="About Agentik — founder-led AI engineering" description="Agentik is led by Sanath Shetty, an AI systems engineer focused on reliable production software over brittle demos. Principles, method and toolchain." path="/about" ogSlug="about" jsonLd={jsonLd}>
   <section class="section divider-b">
     <div class="container about-grid">
       <div class="section-head">
         <SectionLabel index="About" label="Founder-led" />
         <h1 class="h1 reveal">Built by an engineer who has shipped the hard parts</h1>
-        <p class="lead reveal">Agentik is led by {site.founder}, an AI systems engineer focused on reliable production software over brittle demos. He has shipped AI systems across fintech, e-commerce, solar, restaurants and HVAC, and built LLM features, evaluation harnesses and model engineering pipelines inside a developer-tools SaaS. The work has ranged from retrieval and agents to fine-tuning and training models. The studio exists because most AI projects fail after the demo, and the fix is engineering discipline, not a better prompt.</p>
+        <p class="lead reveal">Agentik is led by {site.founder}, an AI systems engineer focused on reliable production software over brittle demos. He has shipped AI systems across fintech, e-commerce, solar, multi-outlet operations and HVAC, and built LLM features, evaluation harnesses and model engineering pipelines inside a developer-tools SaaS. The work has ranged from retrieval and agents to fine-tuning and training models.</p>
+        <blockquote class="founder-note reveal">
+          <p>I started Agentik because I kept watching the same thing happen: a convincing demo, a round of applause, and then six months of quiet failure once real data, real users and real cost limits arrived. The interesting engineering starts after the demo. That is the part we do.</p>
+          <footer class="label">— {site.founder}, Founder</footer>
+        </blockquote>
       </div>
       <div class="about-aside reveal">
         <dl class="kv">
           <dt>Founder</dt><dd>{site.founder}</dd>
           <dt>Focus</dt><dd>LLM systems, retrieval, evaluation, platform engineering</dd>
           <dt>Base</dt><dd>{site.location}</dd>
-          <dt>Email</dt><dd><a class="link mono" href={`mailto:${site.email}`}>{site.email}</a></dd>
+          <dt>Email</dt><dd><a class="link mono" href={`mailto:${site.email}?subject=${encodeURIComponent(site.mailSubject)}`}>{site.email}</a></dd>
         </dl>
         <Button href={site.bookingUrl} variant="secondary" track="booking_click" location="about" target="_blank" rel="noopener">Book a discovery call</Button>
       </div>
@@ -53,7 +57,7 @@ const jsonLd = [
       </div>
       <div class="matrix p-grid">
         {principles.map((p) => (
-          <article class="cell reveal">
+          <article class="cell">
             <p class="label">{p.i} /</p>
             <h3 class="h3">{p.t}</h3>
             <p class="muted small">{p.d}</p>
@@ -74,7 +78,7 @@ const jsonLd = [
       </div>
       <div class="matrix t-grid">
         {toolchain.map((t) => (
-          <div class="cell reveal">
+          <div class="cell">
             <p class="label">{t.area}</p>
             <ul class="list">{t.tools.map((x) => <li>{x}</li>)}</ul>
           </div>
@@ -88,6 +92,8 @@ const jsonLd = [
 
 <style>
   .about-grid { display: grid; gap: var(--s-7); }
+  .founder-note { border-left: 2px solid var(--accent); padding-left: var(--s-5); display: grid; gap: var(--s-3); max-width: 40rem; }
+  .founder-note p { color: var(--text); font-size: 1.0625rem; line-height: 1.6; }
   @media (min-width: 1024px) { .about-grid { grid-template-columns: 7fr 4fr; gap: var(--s-9); align-items: start; } }
   .about-aside { display: grid; gap: var(--s-5); justify-items: start; border: 1px solid var(--border); background: var(--surface-1); padding: var(--s-6); border-radius: var(--radius-cell); }
   .p-grid { grid-template-columns: 1fr; }

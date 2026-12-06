@@ -111,8 +111,10 @@ const gaId = import.meta.env.PUBLIC_GA_ID || site.gaId || "";
             el.classList.add("in");
             io.unobserve(el);
           }
-        }, { threshold: 0.15, rootMargin: "0px 0px -5% 0px" });
+        }, { threshold: 0.02, rootMargin: "0px 0px 40px 0px" });
         items.forEach((el) => io.observe(el));
+        // Safety net for tall viewports, full-page captures and crawlers: nothing stays hidden.
+        setTimeout(() => items.forEach((el) => { if (!el.classList.contains("in")) { el.style.setProperty("--d", "0ms"); el.classList.add("in"); } }), 1800);
       }
 
       // Nav surface after 24px of scroll

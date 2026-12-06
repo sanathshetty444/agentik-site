@@ -1,0 +1,54 @@
+---
+import "../styles/prose.css";
+import Base from "../layouts/Base.astro";
+import site from "../content/site.json";
+import SectionLabel from "../components/ui/SectionLabel.astro";
+const updated = "6 December 2026";
+const mailto = `mailto:${site.email}?subject=${encodeURIComponent("Privacy request — Agentik")}`;
+---
+<Base title="Privacy policy — Agentik" description="What Agentik collects when you visit the site or send an enquiry, which services process it, how long it is kept and how to ask for deletion." path="/privacy" ogSlug="default" stickyBar={false}>
+  <section class="section divider-b">
+    <div class="container">
+      <div class="section-head">
+        <SectionLabel index="Legal" label="Privacy policy" />
+        <h1 class="h1">Privacy policy</h1>
+        <p class="lead">This site collects as little as it can. Here is exactly what is collected, by whom, and how to have it removed. Last updated {updated}.</p>
+      </div>
+      <div class="prose">
+        <h2>Who we are</h2>
+        <p>Agentik is a founder-led AI engineering studio operated by {site.founder} from India. The data controller for anything collected through this site is Agentik, reachable at <a href={mailto}>{site.email}</a>.</p>
+
+        <h2>What we collect and why</h2>
+        <table>
+          <thead><tr><th>Source</th><th>Data</th><th>Purpose</th><th>Processor</th></tr></thead>
+          <tbody>
+            <tr><td>Contact form</td><td>Name, email, company (optional), your message, optional budget and timeline bands, the page you submitted from</td><td>To reply to your enquiry and scope a first conversation</td><td>Web3Forms (delivery to our inbox), Google (our mailbox)</td></tr>
+            <tr><td>Discovery call booking</td><td>Name, email, chosen time, anything you type in the booking notes</td><td>To schedule and hold the call</td><td>Cal.com</td></tr>
+            <tr><td>Email</td><td>Whatever you send us</td><td>Correspondence</td><td>Cloudflare Email Routing (forwarding), Google (mailbox)</td></tr>
+            <tr><td>Site analytics</td><td>Pages viewed, approximate location, device and browser type, interactions such as button clicks and form submissions; no names or message content</td><td>To understand which pages and content are useful</td><td>Google Analytics 4 (property G-6VQJ1T3X21)</td></tr>
+          </tbody>
+        </table>
+        <p>Analytics is loaded only after your first interaction with the page, and we do not use advertising features, remarketing or cross-site tracking. The contact form includes a hidden field that traps automated submissions; it collects nothing from people.</p>
+
+        <h2>Legal basis</h2>
+        <p>We process enquiry and booking data because you asked us to get in touch, which is a legitimate interest in responding to you and, where a project follows, a step towards a contract. Analytics data is processed on the basis of legitimate interest in running the site; you can block it with any content blocker or Google's opt-out extension without affecting the site.</p>
+
+        <h2>Retention</h2>
+        <ul>
+          <li>Enquiries and correspondence: kept for up to 24 months after our last exchange, or for the duration of a client relationship plus statutory record-keeping periods.</li>
+          <li>Booking records: as held by Cal.com and in our calendar, deleted on request.</li>
+          <li>Analytics: Google Analytics event data is retained for 14 months, then aggregated.</li>
+        </ul>
+
+        <h2>Your rights</h2>
+        <p>You can ask us to show you what we hold about you, correct it, or delete it. Email <a href={mailto}>{site.email}</a> and we will act within 30 days. If we are working with you under a contract, some records may need to be kept for the period required by law, and we will tell you which.</p>
+
+        <h2>Third-party services</h2>
+        <p>Each processor above handles data under its own privacy terms: <a href="https://web3forms.com/privacy" rel="noopener" target="_blank">Web3Forms</a>, <a href="https://cal.com/privacy" rel="noopener" target="_blank">Cal.com</a>, <a href="https://policies.google.com/privacy" rel="noopener" target="_blank">Google</a> and <a href="https://www.cloudflare.com/privacypolicy/" rel="noopener" target="_blank">Cloudflare</a>. The site itself is served by GitHub Pages, which logs requests for operational purposes under <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement" rel="noopener" target="_blank">GitHub's privacy statement</a>.</p>
+
+        <h2>Changes</h2>
+        <p>If this policy changes materially, the date at the top will change and anyone with an open enquiry will be told by email.</p>
+      </div>
+    </div>
+  </section>
+</Base>

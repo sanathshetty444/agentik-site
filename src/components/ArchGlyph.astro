@@ -5,7 +5,7 @@ interface Props { id: string; detailed?: boolean; class?: string }
 const { id, detailed: wantDetailed = false, class: cls = "" } = Astro.props;
 const titles: Record<string, string> = {
   "agentic-trace-replayer": "Event-sourced trace timeline with a forked replay branch, mocked tool stub and assertion gate",
-  "ai-authoring-agent": "Source corpus to planner, grounded drafter, citation verifier and a human approval gate",
+  "grounded-spec-agent": "Source corpus to planner, grounded drafter, citation verifier and a human approval gate",
   "enterprise-knowledge-assistant": "ACL-tagged documents through a chunker, hybrid index, cross-encoder reranker and grounded answer",
   "hvac-fault-diagnosis-assistant": "Telemetry and equipment manuals feed a diagnosis assistant that ranks faults and gates low-confidence cases to a senior technician",
   "fintech-document-extraction-audit-trail": "Documents through layout-aware extraction with per-field confidence, a review queue and an audit trail",
@@ -15,7 +15,7 @@ const titles: Record<string, string> = {
   "llm-feature-evaluation-harness": "Recorded sessions replayed through scorers and a CI gate, with a distilled model behind a router",
 };
 // Only the three lab builds have a bespoke large schematic; the others show their compact blueprint framed.
-const hasDetailed = ["agentic-trace-replayer", "ai-authoring-agent", "enterprise-knowledge-assistant"].includes(id);
+const hasDetailed = ["agentic-trace-replayer", "grounded-spec-agent", "enterprise-knowledge-assistant"].includes(id);
 const detailed = wantDetailed && hasDetailed;
 const framed = wantDetailed && !hasDetailed;
 ---
@@ -117,7 +117,7 @@ const framed = wantDetailed && !hasDetailed;
     </g>
     <g class="lbls">
       <text x="34" y="22" text-anchor="middle">sessions</text><text x="92" y="22" text-anchor="middle">replay</text>
-      <text x="150" y="20" text-anchor="middle">checks + judge</text><text x="202" y="70" text-anchor="middle">ci gate</text><text x="251" y="22" text-anchor="middle">ship</text>
+      <text x="152" y="20" text-anchor="middle">scorers</text><text x="202" y="70" text-anchor="middle">ci gate</text><text x="251" y="22" text-anchor="middle">ship</text>
       <text x="165" y="114" text-anchor="middle">distilled</text><text x="196" y="78" text-anchor="middle">router</text>
     </g>
   </svg>
@@ -139,7 +139,7 @@ const framed = wantDetailed && !hasDetailed;
     </g>
   </svg>
 )}
-{!detailed && id === "ai-authoring-agent" && (
+{!detailed && id === "grounded-spec-agent" && (
   <svg class:list={["glyph", cls]} viewBox="0 0 280 120" role="img" aria-label={titles[id]}>
     <path class="path" d="M54 60 H70 M110 60 H126 M166 60 H182 M222 60 H238" />
     <g class="nodes">
@@ -188,7 +188,7 @@ const framed = wantDetailed && !hasDetailed;
     <text x="320" y="192" class="muted-lbl">forked branch</text>
   </svg>
 )}
-{detailed && id === "ai-authoring-agent" && (
+{detailed && id === "grounded-spec-agent" && (
   <svg class:list={["glyph", "detailed", cls]} viewBox="0 0 720 260" role="img" aria-label={titles[id]}>
     <rect x="12" y="12" width="696" height="236" class="frame" />
     <text x="24" y="34" class="title">GROUNDED AUTHORING PIPELINE</text>

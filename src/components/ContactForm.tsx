@@ -3,6 +3,7 @@ import { useEffect, useRef, useState } from "preact/hooks";
 type Status = "idle" | "submitting" | "success" | "error";
 const BUDGETS = ["Under ₹5L / $6k", "₹5L–15L / $6k–18k", "₹15L+ / $18k+", "Not sure yet"];
 const TIMELINES = ["This month", "This quarter", "Exploring"];
+const MAIL_SUBJECT = encodeURIComponent("Project enquiry — Agentik");
 
 declare global { interface Window { trackAgentik?: (e: string, p?: Record<string, string | number | boolean>) => void; turnstile?: { render: (el: HTMLElement, o: Record<string, unknown>) => string; getResponse: (id?: string) => string | undefined; reset: (id?: string) => void } } }
 
@@ -108,7 +109,7 @@ export default function ContactForm({ bookingUrl, email, accessKey, turnstileSit
       <div class="cf-success" role="status" aria-live="polite">
         <span class="cf-mark" aria-hidden="true" />
         <p class="label ok">Enquiry received</p>
-        <h2 class="h3">Enquiry received. You will hear from Sanath within one working day.</h2>
+        <h2 class="h3">Enquiry received. You will hear from Sanath Shetty within one working day.</h2>
         <p class="muted">If you would rather talk sooner, pick a slot now.</p>
         <a href={bookingUrl} class="btn btn-primary btn-lg" target="_blank" rel="noopener" onClick={() => window.trackAgentik?.("booking_click", { location: "form_success" })}>
           Book a discovery call
@@ -148,7 +149,7 @@ export default function ContactForm({ bookingUrl, email, accessKey, turnstileSit
       <div class="field">
         <label for="cf-message">What are you building or fixing?</label>
         <textarea id="cf-message" name="message" class="input" required placeholder="The product or workflow, what is not working or not built yet, and what a good outcome looks like." aria-invalid={!!errors.message} aria-describedby={errors.message ? "message-err" : "message-hint"} />
-        <p id="message-hint" class="hint">Plain language is fine. We will ask the technical questions on the call.</p>
+        <p id="message-hint" class="hint">Plain-language context or technical specs work equally well. Include stack, data sources or constraints if you have them.</p>
         {err("message")}
       </div>
       <fieldset class="field cf-fs">
@@ -178,7 +179,7 @@ export default function ContactForm({ bookingUrl, email, accessKey, turnstileSit
           )}
           {status === "submitting" && <span class="vh">Sending</span>}
         </button>
-        <p class="hint">Or email <a class="link-accent" href={`mailto:${email}`}>{email}</a> directly.</p>
+        <p class="hint">Or email <a class="link-accent" href={`mailto:${email}?subject=${MAIL_SUBJECT}`}>{email}</a> directly.</p>
       </div>
       {status === "error" && <p class="err" role="alert">Something went wrong sending this. Please try again, or email {email}.</p>}
       <style>{`

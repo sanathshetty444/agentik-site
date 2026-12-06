@@ -10,18 +10,19 @@ const jsonLd = { "@context": "https://schema.org", "@type": "BreadcrumbList", it
 ] };
 const steps = [
   { i: "01", t: "You write", d: "A few sentences about the product or workflow and what is not working. Plain language is fine." },
-  { i: "02", t: "Sanath replies within one working day", d: "With a straight answer: whether this is a fit, what we would need to learn, and a proposed first call." },
+  { i: "02", t: "Direct engineer reply within one working day", d: "A straight answer from our founder: whether this is a fit, what we would need to learn, and a proposed first call." },
   { i: "03", t: "A 30-minute discovery call", d: "We talk through the problem, the data and the constraints. You leave with a written recommendation either way." },
 ];
+const mailto = `mailto:${site.email}?subject=${encodeURIComponent(site.mailSubject)}`;
 ---
-<Base title="Discuss your project — Agentik" description="Tell us what you are building or fixing. You will hear from Sanath within one working day, or book a discovery call directly." path="/contact" ogSlug="contact" jsonLd={jsonLd} stickyBar={false}>
+<Base title="Discuss your project — Agentik" description="Tell us what you are building or fixing. A direct engineer reply within one working day, or book a discovery call straight away." path="/contact" ogSlug="contact" jsonLd={jsonLd} stickyBar={false}>
   <section class="section" data-cta-zone>
     <div class="container c-grid">
       <div class="c-left">
         <div class="section-head">
           <SectionLabel index="Contact" label="Start a conversation" />
-          <h1 class="h1 reveal">Tell us what should be smarter</h1>
-          <p class="lead reveal">Founders, CTOs, product and operations leads: describe the problem in your own words. We will do the translation into architecture.</p>
+          <h1 class="h1 reveal">Tell us what you are building or fixing</h1>
+          <p class="lead reveal">Bring a rough operational bottleneck or a written architecture brief. Every enquiry goes straight to an engineer, never a sales rep, with a substantive reply within one working day.</p>
         </div>
         <div class="stack-5 reveal">
           <p class="label">What happens after you write</p>
@@ -39,11 +40,11 @@ const steps = [
         </div>
         <div class="direct reveal">
           <div class="stack-2">
-            <p class="label">Prefer email</p>
-            <a class="link mono" href={`mailto:${site.email}`}>{site.email}</a>
+            <p class="label">Direct email</p>
+            <a class="link mono" href={mailto}>{site.email}</a>
           </div>
           <div class="stack-2">
-            <p class="label">Prefer to book now</p>
+            <p class="label">Book directly</p>
             <a class="link" href={bookingUrl} target="_blank" rel="noopener" data-track="booking_click" data-location="contact_page">Pick a discovery call slot ↗</a>
           </div>
         </div>

@@ -5,7 +5,7 @@ date: "2026-10-21"
 readMinutes: 4
 tags: ["Infrastructure", "Cost"]
 service: "ai-infrastructure"
-work: "ai-authoring-agent"
+work: "grounded-spec-agent"
 ---
 
 Most AI features start with one model, the largest one that passed the demo, called for every request. It is the right way to start and the wrong way to ship. Within a few months the bill is dominated by requests that a smaller model would have handled, p95 latency is set by the slowest provider, and nobody can say what a single feature costs per user.
@@ -43,7 +43,7 @@ async function cascade(req: Request): Promise<Answer> {
 }
 ```
 
-In the [AI authoring agent](/work/ai-authoring-agent) we route planning and verification to different model tiers and cascade drafting, which is where most of the tokens are. The routing decision is logged on every request so the split can be tuned from data rather than intuition.
+In the [AI authoring agent](/work/grounded-spec-agent) we route planning and verification to different model tiers and cascade drafting, which is where most of the tokens are. The routing decision is logged on every request so the split can be tuned from data rather than intuition.
 
 ## Perceived latency is what users feel
 

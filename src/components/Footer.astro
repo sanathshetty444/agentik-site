@@ -30,7 +30,7 @@ const year = new Date().getFullYear();
       <div class="stack-3">
         <p class="label">Reach us</p>
         <ul class="plain">
-          <li><a class="link mono" href={`mailto:${site.email}`}>{site.email}</a></li>
+          <li><a class="link mono" href={`mailto:${site.email}?subject=${encodeURIComponent(site.mailSubject)}`}>{site.email}</a></li>
           <li><a class="link" href={site.linkedinUrl} rel="noopener" target="_blank">LinkedIn ↗</a></li>
           <li><a class="link" href={site.githubUrl} rel="noopener" target="_blank">GitHub ↗</a></li>
           <li><a class="link" href={site.bookingUrl} rel="noopener" target="_blank" data-track="booking_click" data-location="footer">Book a discovery call ↗</a></li>
@@ -39,7 +39,11 @@ const year = new Date().getFullYear();
     </div>
     <div class="foot-bottom">
       <span class="label">© {year} Agentik · {site.locationShort}</span>
-      <span class="label">Built with care, measured in traces</span>
+      <span class="foot-legal">
+        <a class="label link" href="/privacy">Privacy</a>
+        <a class="label link" href="/terms">Terms</a>
+        <span class="label">Built with care, measured in traces</span>
+      </span>
     </div>
   </div>
 </footer>
@@ -55,4 +59,6 @@ const year = new Date().getFullYear();
   .plain a { color: var(--text-muted); font-size: 0.9375rem; }
   .plain a:hover { color: var(--text); }
   .foot-bottom { display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--s-3); margin-top: var(--s-8); padding-top: var(--s-5); border-top: 1px solid var(--border); }
+  .foot-legal { display: flex; flex-wrap: wrap; gap: var(--s-5); }
+  .foot-legal a:hover { color: var(--text); }
 </style>
