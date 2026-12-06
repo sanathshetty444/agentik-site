@@ -30,7 +30,9 @@ const isActive = (href: string) => current === href || current.startsWith(href +
     background: transparent; border-bottom: 1px solid transparent;
     transition: background var(--dur-base) var(--ease-out), border-color var(--dur-base) var(--ease-out);
   }
-  .nav.scrolled { background: rgba(16, 18, 23, 0.92); border-bottom-color: var(--border); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); }
+  /* No backdrop-filter here: in WebKit it makes the header the containing block for the
+     fixed-position mobile drawer inside it, which clips the drawer to the header's height. */
+  .nav.scrolled { background: rgba(16, 18, 23, 0.96); border-bottom-color: var(--border); }
   .nav-inner { display: flex; align-items: center; justify-content: space-between; height: 100%; }
   .wordmark { font-family: var(--font-mono); font-weight: 600; letter-spacing: 0.18em; font-size: 0.9375rem; color: var(--text); }
   .nav-links { display: flex; align-items: center; gap: var(--s-6); }
