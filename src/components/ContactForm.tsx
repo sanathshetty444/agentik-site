@@ -89,9 +89,10 @@ export default function ContactForm({ bookingUrl, email, accessKey }: { bookingU
       return;
     }
     try {
-      const res = await fetch("https://api.web3forms.com/submit", {
-        method: "POST", headers: { "Content-Type": "application/json", Accept: "application/json" }, body: JSON.stringify(payload),
-      });
+      // multipart/form-data keeps this a simple CORS request (no preflight), which is what Web3Forms expects.
+      const body = new FormData();
+      for (const [k, v] of Object.entries(payload)) body.append(k, v);
+      const res = await fetch("https://api.web3forms.com/submit", { method: "POST", headers: { Accept: "application/json" }, body });
       const data = await res.json().catch(() => ({ success: res.ok }));
       if (!res.ok || data.success === false) throw new Error(data.message || "Submission failed");
       setStatus("success");
