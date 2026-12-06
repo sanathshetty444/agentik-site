@@ -23,7 +23,7 @@ const insights = defineCollection({
     readMinutes: z.number(),
     tags: z.array(z.string()).min(1).max(2),
     service: z.enum(["product-engineering", "workflow-automation", "ai-infrastructure", "platform-engineering"]),
-    work: z.enum(["agentic-trace-replayer", "ai-authoring-agent", "enterprise-knowledge-assistant"]),
+    work: z.string(),
   }),
 });
 
