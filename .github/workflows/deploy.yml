@@ -28,7 +28,6 @@ jobs:
       - run: npm run build
         env:
           PUBLIC_WEB3FORMS_KEY: ${{ secrets.PUBLIC_WEB3FORMS_KEY }}
-          PUBLIC_SHEET_WEBHOOK_URL: ${{ secrets.PUBLIC_SHEET_WEBHOOK_URL }}
           PUBLIC_TURNSTILE_SITE_KEY: ${{ secrets.PUBLIC_TURNSTILE_SITE_KEY }}
           PUBLIC_GA_ID: ${{ secrets.PUBLIC_GA_ID }}
           PUBLIC_CAL_URL: ${{ vars.PUBLIC_CAL_URL }}

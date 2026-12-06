@@ -8,7 +8,8 @@ declare global { interface Window { trackAgentik?: (e: string, p?: Record<string
 
 export default function ContactForm({ bookingUrl, email }: { bookingUrl: string; email: string }) {
   const key = import.meta.env.PUBLIC_WEB3FORMS_KEY as string | undefined;
-  const sheet = import.meta.env.PUBLIC_SHEET_WEBHOOK_URL as string | undefined;
+  // Sheet/CRM sync is configured server-side in the Web3Forms dashboard (Google Sheets integration),
+  // so no writable webhook URL is shipped to the browser.
   const tsKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY as string | undefined;
 
   const [status, setStatus] = useState<Status>("idle");
@@ -92,7 +93,6 @@ export default function ContactForm({ bookingUrl, email }: { bookingUrl: string;
       });
       const data = await res.json().catch(() => ({ success: res.ok }));
       if (!res.ok || data.success === false) throw new Error(data.message || "Submission failed");
-      if (sheet) fetch(sheet, { method: "POST", mode: "no-cors", headers: { "Content-Type": "application/json" }, body: JSON.stringify(payload) }).catch(() => {});
       setStatus("success");
       window.trackAgentik?.("form_submit");
     } catch {
